@@ -33,7 +33,7 @@ const renderPage = (path: string, notFound = false) => {
 };
 
 for (const route of publicRoutes) {
-  const output = route.path === "/" ? join(root, "dist/index.html") : join(root, "dist", route.path.slice(1), "index.html");
+  const output = route.path === "/" ? join(root, "dist/index.html") : join(root, "dist", `${route.path.slice(1)}.html`);
   mkdirSync(dirname(output), { recursive: true });
   writeFileSync(output, renderPage(route.path));
 }
