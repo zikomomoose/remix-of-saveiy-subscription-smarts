@@ -46,18 +46,39 @@ const IosWaitlistModal = ({ location, trigger, triggerClassName = "", size = "md
     const sourcePage = route.pathname.slice(0, 255) || "/";
 
     try {
-      const [databaseResult, formspreeResult] = await Promise.all([
-        supabase.from("ios_waitlist").insert({ email: normalizedEmail, source_page: sourcePage }),
+      const netlifyBody = new URLSearchParams({
+        "form-name": "ios-waitlist",
+        "bot-field": "",
+        email: normalizedEmail,
+        source_page: sourcePage,
+        waitlist: "iOS",
+      }).toString();
+
+      const [netlifyResult, formspreeResult, databaseResult] = await Promise.allSettled([
+        fetch("/__forms.html", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: netlifyBody,
+        }),
         fetch(FORMSPREE_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({ email: normalizedEmail, source_page: sourcePage, waitlist: "iOS" }),
         }),
+        supabase
+          ? supabase.from("ios_waitlist").insert({ email: normalizedEmail, source_page: sourcePage })
+          : Promise.resolve({ error: { code: "CLIENT_UNAVAILABLE" } }),
       ]);
 
-      const isDuplicate = databaseResult.error?.code === "23505";
-      if (databaseResult.error && !isDuplicate) throw databaseResult.error;
-      if (!formspreeResult.ok) throw new Error("Form delivery failed");
+      const netlifyOk = netlifyResult.status === "fulfilled" && netlifyResult.value.ok;
+      const formspreeOk = formspreeResult.status === "fulfilled" && formspreeResult.value.ok;
+      const databaseOk =
+        databaseResult.status === "fulfilled" &&
+        (!databaseResult.value.error || databaseResult.value.error.code === "23505");
+
+      if (!netlifyOk && !formspreeOk && !databaseOk) {
+        throw new Error("All waitlist endpoints failed");
+      }
 
       setSuccess(true);
       trackButtonClick("ios_waitlist_submit", location);

@@ -10,7 +10,9 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+.prerender-tmp
 *.local
+.netlify
 
 # Editor directories and files
 .vscode/*

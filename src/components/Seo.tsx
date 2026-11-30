@@ -14,7 +14,7 @@ interface SeoProps {
 }
 
 export const SITE_URL = "https://saveiy.com";
-export const SITEWIDE_OG_IMAGE = "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/be1351f0-ab6f-4aa1-b871-31d69a95b659";
+export const SITEWIDE_OG_IMAGE = "https://saveiy.com/og-image.png";
 
 const truncate = (value: string, max: number) => {
   if (value.length <= max) return value;

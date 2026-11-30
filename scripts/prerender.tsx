@@ -7,7 +7,7 @@ import { AppShell } from "../src/App";
 import NotFound from "../src/pages/NotFound";
 import { publicRoutes } from "../src/data/routes";
 import { blogSlugRedirects } from "../src/data/blogRedirects";
-import { posts } from "../src/data/posts";
+import { seoRedirectSlugs } from "../src/data/seoRedirects";
 
 const root = process.cwd();
 const template = readFileSync(join(root, "dist/index.html"), "utf8");
@@ -40,16 +40,14 @@ for (const route of publicRoutes) {
 
 writeFileSync(join(root, "dist/404.html"), renderPage("/404", true));
 
-const writeRedirect = (from: string, to: string, label: string) => {
-  const dir = join(root, "dist", from.slice(1));
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "index.html"), `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${to}"><link rel="canonical" href="https://saveiy.com${to}"><title>Redirecting to ${label} | Saveiy</title></head><body><p>Redirecting to <a href="${to}">${label}</a>.</p></body></html>`);
-};
-writeRedirect("/privacy-policy", "/privacy", "Privacy Policy");
-for (const [from, to] of Object.entries(blogSlugRedirects)) {
-  const target = posts.find((p) => p.slug === to);
-  writeRedirect(`/blog/${from}`, `/blog/${to}`, target?.title ?? to);
-}
+const redirects = [
+  "/privacy-policy  /privacy  301",
+  "/waitlist  /  301",
+  ...Object.entries(blogSlugRedirects).map(([from, to]) => `/blog/${from}  /blog/${to}  301`),
+  ...seoRedirectSlugs.map((slug) => `/${slug}  /  301`),
+  "/*  /404.html  404",
+].join("\n") + "\n";
+writeFileSync(join(root, "dist/_redirects"), redirects);
 
 const escapeXml = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${publicRoutes
@@ -59,4 +57,4 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://w
 writeFileSync(join(root, "dist/sitemap.xml"), sitemap);
 writeFileSync(join(root, "public/sitemap.xml"), sitemap);
 
-console.log(`Prerendered ${publicRoutes.length} routes plus 404 and privacy redirect.`);
+console.log(`Prerendered ${publicRoutes.length} routes, 404.html, and ${seoRedirectSlugs.length + Object.keys(blogSlugRedirects).length + 2} Netlify redirect rules.`);
