@@ -14,7 +14,7 @@ const SUPABASE_PUBLISHABLE_KEY =
 // import { supabase } from "@/integrations/supabase/client";
 
 export const supabase =
-  SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY
+  typeof window !== 'undefined' && SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY
     ? createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
         auth: {
           persistSession: true,
