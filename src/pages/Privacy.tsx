@@ -19,7 +19,7 @@ const Privacy = () => (
       </Link>
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
         <h1 className="font-display text-3xl md:text-4xl font-bold tracking-tight mb-2">Privacy Policy</h1>
-        <p className="text-sm text-muted-foreground mb-8">Last Updated: 15 March, 2026</p>
+        <p className="text-sm text-muted-foreground mb-8">Last Updated: 5 December, 2026</p>
 
         <div className="prose prose-sm text-muted-foreground space-y-6 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-foreground [&_h2]:mt-8 [&_h2]:mb-3 [&_h3]:text-base [&_h3]:font-medium [&_h3]:text-foreground [&_h3]:mt-4 [&_h3]:mb-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1">
 
@@ -63,8 +63,8 @@ const Privacy = () => (
           <p>Users may revoke Google access at any time through Google Account permissions.</p>
 
           <h3>C. SMS-Based Signals (If Enabled)</h3>
-          <p>With user permission, Saveiy may analyze SMS notifications to detect recurring payment alerts, billing confirmations, and renewal messages.</p>
-          <p>We do not access personal conversations unrelated to billing signals.</p>
+          <p>On Android, if you allow SMS access, Saveiy reads the text messages on your phone (sender, date and message text) and sends them to our SMS analysis partner, Finpass, which identifies payment alerts, billing confirmations and renewal messages.</p>
+          <p>Only the messages identified as payment, billing or subscription messages are stored in your Saveiy account, and they are used only to detect your subscriptions and send renewal reminders. Saveiy asks for your consent in the app before requesting SMS access, and you can turn it off at any time in your phone's settings.</p>
 
           <h3>D. Financial Data via Account Aggregator (If Enabled)</h3>
           <p>If you provide explicit consent through a regulated Account Aggregator (AA):</p>
@@ -110,6 +110,7 @@ const Privacy = () => (
           <p>We may share information only:</p>
           <ul>
             <li>With infrastructure and hosting providers under confidentiality agreements</li>
+            <li>With our SMS analysis partner, Finpass, if you allow SMS access, only to identify billing and subscription messages (see section 2C)</li>
             <li>With regulated financial partners where user consent is explicitly provided</li>
             <li>When required by law or legal process</li>
           </ul>
