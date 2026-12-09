@@ -39,6 +39,14 @@ const CancelHubPage = () => {
     );
   }, [query]);
 
+  const serviceCategories = useMemo(() => {
+    const categories = [...new Set(services.map((guide) => guide.category))].sort((a, b) => a.localeCompare(b, "en"));
+    return categories.map((category) => ({
+      category,
+      guides: services.filter((guide) => guide.category === category),
+    }));
+  }, [services]);
+
   return (
     <div className="min-h-screen bg-background">
       <Seo
@@ -108,14 +116,19 @@ const CancelHubPage = () => {
               />
             </label>
           </div>
-          <div className="mt-6 grid sm:grid-cols-2 md:grid-cols-3 gap-px bg-border border border-border">
-            {services.map((g) => (
-              <Link key={g.slug} to={`/cancel/${g.slug}`} className="bg-background p-5 hover:bg-secondary">
-                <p className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">{g.category}</p>
-                <p className="mt-2 font-bold">{g.name}</p>
-              </Link>
-            ))}
-          </div>
+          {serviceCategories.map(({ category, guides }) => (
+            <section key={category} className="mt-8">
+              <h3 className="font-display text-xl font-bold">{category}</h3>
+              <div className="mt-4 grid sm:grid-cols-2 md:grid-cols-3 gap-px bg-border border border-border">
+                {guides.map((g) => (
+                  <Link key={g.slug} to={`/cancel/${g.slug}`} className="bg-background p-5 hover:bg-secondary">
+                    <p className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">{g.category}</p>
+                    <p className="mt-2 font-bold">{g.name}</p>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          ))}
           {services.length === 0 && (
             <p className="mt-4 text-sm text-muted-foreground">No guide for that yet. Use the 5 steps above.</p>
           )}

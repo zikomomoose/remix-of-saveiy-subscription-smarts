@@ -19,6 +19,9 @@ export type CancelGuide = {
   lastChecked: string;
 };
 
+import { morePaymentGuides, moreServiceGuides, extraAliases } from "./cancelGuidesMore";
+import { moreServiceGuides2 } from "./cancelGuidesMore2";
+
 const CHECKED = "9 Dec 2026";
 
 // ── How you pay (works for any service) ─────────────────────────────────────
@@ -791,10 +794,17 @@ const serviceGuides: CancelGuide[] = [
   },
 ];
 
-export const cancelGuides: CancelGuide[] = [...paymentGuides, ...serviceGuides];
+const allPaymentGuides: CancelGuide[] = [...paymentGuides, ...morePaymentGuides];
+const allServiceGuides: CancelGuide[] = [...serviceGuides, ...moreServiceGuides, ...moreServiceGuides2];
+for (const g of [...allPaymentGuides, ...allServiceGuides]) {
+  const extra = extraAliases[g.slug];
+  if (extra) g.aliases = [...g.aliases, ...extra];
+}
+
+export const cancelGuides: CancelGuide[] = [...allPaymentGuides, ...allServiceGuides];
 export const cancelGuideSlugs = cancelGuides.map((g) => g.slug);
-export const paymentCancelGuides = paymentGuides;
-export const serviceCancelGuides = serviceGuides;
+export const paymentCancelGuides = allPaymentGuides;
+export const serviceCancelGuides = allServiceGuides;
 
 export const getCancelGuide = (slug?: string) => cancelGuides.find((g) => g.slug === slug);
 
@@ -804,6 +814,6 @@ const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 export const findCancelGuideForApp = (appName?: string | null) => {
   if (!appName) return undefined;
   const n = norm(appName);
-  return serviceGuides.find((g) => g.aliases.some((a) => norm(a) === n))
-    ?? paymentGuides.find((g) => g.aliases.some((a) => norm(a) === n));
+  return allServiceGuides.find((g) => g.aliases.some((a) => norm(a) === n))
+    ?? allPaymentGuides.find((g) => g.aliases.some((a) => norm(a) === n));
 };

@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Copy and merge the supplied cancel guide extensions byte-for-byte
+- [x] Group service guides by category and verify search and app-name matching
+- [x] Verify all cancel guide pages and sitemap entries, including the three requested examples
+
 - [x] Build shared route-aware SEO component with sitewide image fallback
 - [x] Add unique metadata and requested structured data to every route
 - [x] Recover blog creation dates from project history; replace remaining future dates safely
