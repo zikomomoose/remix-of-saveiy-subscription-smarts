@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { Link, Navigate, useSearchParams } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import Seo from "@/components/Seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -17,11 +17,19 @@ const GENERAL_STEPS = [
 
 const CancelHubPage = () => {
   const [params] = useSearchParams();
-  const appName = (params.get("app") || "").slice(0, 60).trim();
+  const navigate = useNavigate();
   const [query, setQuery] = useState("");
+  // Read ?app= only after mount so the first render matches the prerendered HTML
+  const [appName, setAppName] = useState("");
+  useEffect(() => {
+    setAppName((params.get("app") || "").slice(0, 60).trim());
+  }, [params]);
 
   // Links from the Saveiy app: go straight to the guide when we have one
   const matched = findCancelGuideForApp(appName);
+  useEffect(() => {
+    if (matched) navigate(`/cancel/${matched.slug}`, { replace: true });
+  }, [matched, navigate]);
 
   const services = useMemo(() => {
     const q = query.toLowerCase().trim();
@@ -30,8 +38,6 @@ const CancelHubPage = () => {
       (g) => g.name.toLowerCase().includes(q) || g.aliases.some((a) => a.toLowerCase().includes(q)),
     );
   }, [query]);
-
-  if (matched) return <Navigate to={`/cancel/${matched.slug}`} replace />;
 
   return (
     <div className="min-h-screen bg-background">
