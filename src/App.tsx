@@ -21,6 +21,8 @@ import Blog from "./pages/Blog.tsx";
 import BlogPost from "./pages/BlogPost.tsx";
 import DeleteAccount from "./pages/DeleteAccount.tsx";
 import AlternativesPage from "./pages/AlternativesPage.tsx";
+import CancelHubPage from "./pages/CancelHubPage.tsx";
+import CancelGuidePage from "./pages/CancelGuidePage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -43,6 +45,8 @@ export const AppShell = () => (
           <Route path="/waitlist" element={<Navigate to="/" replace />} />
           <Route path="/delete" element={<DeleteAccount />} />
           <Route path="/alternatives/:slug" element={<AlternativesPage />} />
+          <Route path="/cancel" element={<CancelHubPage />} />
+          <Route path="/cancel/:slug" element={<CancelGuidePage />} />
           <Route path="/:slug" element={<SlugRedirect />} />
           <Route path="*" element={<NotFound />} />
       </Routes>

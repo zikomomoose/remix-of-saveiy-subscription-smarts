@@ -45,6 +45,7 @@ const Footer = () => {
               <Link to="/product" className="block text-white/85 hover:text-primary transition-colors">Product</Link>
               <Link to="/how-it-works" className="block text-white/85 hover:text-primary transition-colors">How it works</Link>
               <Link to="/blog" className="block text-white/85 hover:text-primary transition-colors">Blog</Link>
+              <Link to="/cancel" className="block text-white/85 hover:text-primary transition-colors">Cancel guides</Link>
             </div>
             <div className="space-y-3">
               <p className="text-white/40">Company</p>

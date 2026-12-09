@@ -1,0 +1,133 @@
+import { useMemo, useState } from "react";
+import { Link, Navigate, useSearchParams } from "react-router-dom";
+import Seo from "@/components/Seo";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import DownloadCTA from "@/components/DownloadCTA";
+import { Search } from "lucide-react";
+import { findCancelGuideForApp, paymentCancelGuides, serviceCancelGuides } from "@/data/cancelGuides";
+
+const GENERAL_STEPS = [
+  "Find out how you pay. Look at the charge on your bank or card statement, or check Google Play subscriptions, your Apple subscriptions, and the AutoPay list in your UPI app.",
+  "If Google Play, Apple or a telecom plan bills you, cancel it there. The service usually can't cancel it for you.",
+  "Otherwise, sign in to the service's website and look under Account, Billing, Plan or Subscription for Cancel, Turn off auto-renew or Downgrade to free.",
+  "If you pay by UPI AutoPay, card or bank mandate, remove the mandate too, so no retry gets through.",
+  "Keep the cancellation email or a screenshot until the next billing date has passed without a charge.",
+];
+
+const CancelHubPage = () => {
+  const [params] = useSearchParams();
+  const appName = (params.get("app") || "").slice(0, 60).trim();
+  const [query, setQuery] = useState("");
+
+  // Links from the Saveiy app: go straight to the guide when we have one
+  const matched = findCancelGuideForApp(appName);
+
+  const services = useMemo(() => {
+    const q = query.toLowerCase().trim();
+    if (!q) return serviceCancelGuides;
+    return serviceCancelGuides.filter(
+      (g) => g.name.toLowerCase().includes(q) || g.aliases.some((a) => a.toLowerCase().includes(q)),
+    );
+  }, [query]);
+
+  if (matched) return <Navigate to={`/cancel/${matched.slug}`} replace />;
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Seo
+        title="How to Cancel Subscriptions & Recurring Payments in India | Saveiy"
+        description="Step-by-step guides to cancel subscriptions, UPI AutoPay mandates, card auto-debits, insurance renewals and more, checked against each provider's official help pages."
+        canonical="https://saveiy.com/cancel"
+        noindex={!!appName}
+      />
+      <Navbar />
+
+      <main className="max-w-5xl mx-auto px-6 md:px-12 pt-28 pb-16">
+        <nav aria-label="Breadcrumb" className="text-[10px] font-mono uppercase tracking-widest text-primary mb-6">
+          <Link to="/" className="hover:underline">Home</Link> / Cancel guides
+        </nav>
+
+        <h1 className="font-display text-4xl md:text-6xl font-bold tracking-tighter leading-[0.95]">
+          How to cancel a subscription or recurring payment
+        </h1>
+
+        {appName ? (
+          <div className="mt-8 border border-primary p-6">
+            <p className="text-sm md:text-base">
+              We don't have a step-by-step guide for <strong>{appName}</strong> yet. These steps work for almost any service:
+            </p>
+          </div>
+        ) : (
+          <p className="mt-6 text-base md:text-lg text-muted-foreground leading-relaxed max-w-3xl">
+            Pick your service below, or follow the general steps. Each guide is checked against the provider's official help page.
+          </p>
+        )}
+
+        <section className="mt-8">
+          <h2 className="font-display text-2xl md:text-3xl font-bold tracking-tighter">Cancel anything in 5 steps</h2>
+          <ol className="mt-6 space-y-3 max-w-3xl">
+            {GENERAL_STEPS.map((s, i) => (
+              <li key={i} className="flex gap-3 text-sm md:text-base leading-relaxed">
+                <span className="font-mono text-primary font-bold shrink-0">{String(i + 1).padStart(2, "0")}</span>
+                <span>{s}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="mt-14">
+          <h2 className="font-display text-2xl md:text-3xl font-bold tracking-tighter">By how you pay</h2>
+          <div className="mt-6 grid sm:grid-cols-2 md:grid-cols-3 gap-px bg-border border border-border">
+            {paymentCancelGuides.map((g) => (
+              <Link key={g.slug} to={`/cancel/${g.slug}`} className="bg-background p-5 hover:bg-secondary">
+                <p className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">{g.category}</p>
+                <p className="mt-2 font-bold">{g.name}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-14">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="font-display text-2xl md:text-3xl font-bold tracking-tighter">By service</h2>
+            <label className="flex items-center gap-2 border border-border px-3 h-10 w-full sm:w-72">
+              <Search size={14} className="text-muted-foreground" />
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search a service"
+                aria-label="Search a service"
+                className="bg-transparent outline-none text-sm w-full"
+              />
+            </label>
+          </div>
+          <div className="mt-6 grid sm:grid-cols-2 md:grid-cols-3 gap-px bg-border border border-border">
+            {services.map((g) => (
+              <Link key={g.slug} to={`/cancel/${g.slug}`} className="bg-background p-5 hover:bg-secondary">
+                <p className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">{g.category}</p>
+                <p className="mt-2 font-bold">{g.name}</p>
+              </Link>
+            ))}
+          </div>
+          {services.length === 0 && (
+            <p className="mt-4 text-sm text-muted-foreground">No guide for that yet. Use the 5 steps above.</p>
+          )}
+        </section>
+
+        <div className="bg-foreground text-background p-8 md:p-12 mt-16 text-center">
+          <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tighter leading-[0.95]">
+            Know what's renewing before it charges you.
+          </h2>
+          <p className="mt-4 text-sm text-background/70">
+            Saveiy finds your subscriptions, mandates and recurring bills, and reminds you before each charge.
+          </p>
+          <DownloadCTA location="cancel_hub" tone="dark" className="mt-8" />
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+export default CancelHubPage;
