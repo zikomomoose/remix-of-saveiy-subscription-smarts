@@ -21,6 +21,7 @@ export type Database = {
           id: string
           source_page: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -42,6 +43,7 @@ export type Database = {
           id: string
           phone: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
