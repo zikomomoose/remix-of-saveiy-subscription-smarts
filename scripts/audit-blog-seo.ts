@@ -1,85 +1,28 @@
-/**
- * Blog SEO audit — static analysis.
- * Verifies every post in src/data/posts.ts has the fields required to
- * render complete <title>, meta description, canonical, OpenGraph,
- * Twitter, Article JSON-LD, and BreadcrumbList JSON-LD via BlogPost.tsx.
- *
- * Run: bunx tsx scripts/audit-blog-seo.ts
- */
+import { readFileSync } from "node:fs";
 import { posts } from "../src/data/posts";
-import { readFileSync } from "fs";
-import { resolve } from "path";
 
-type Check = { name: string; ok: boolean; detail?: string };
+const sitemap = readFileSync("dist/sitemap.xml", "utf8");
+const seenTitles = new Set<string>();
 
-const KEY_LINKS = ["/product", "/how-it-works", "/waitlist"];
-const REQUIRED_TAGS = [
-  "<title>",
-  'name="description"',
-  'rel="canonical"',
-  'property="og:title"',
-  'property="og:description"',
-  'property="og:url"',
-  'property="og:type"',
-  'name="twitter:card"',
-  'name="twitter:title"',
-  'name="twitter:description"',
-  '"@type": "Article"',
-  '"@type": "BreadcrumbList"',
-];
+for (const post of posts) {
+  const path = "/blog/" + post.slug;
+  const url = "https://saveiy.com" + path;
+  const html = readFileSync("dist" + path + ".html", "utf8");
+  const title = post.title.trim().toLowerCase();
+  if (seenTitles.has(title)) throw new Error("Duplicate article title: " + post.title);
+  seenTitles.add(title);
 
-const blogPostSrc = readFileSync(resolve("src/pages/BlogPost.tsx"), "utf8");
-
-const templateChecks: Check[] = REQUIRED_TAGS.map((t) => ({
-  name: `BlogPost.tsx contains ${t}`,
-  ok: blogPostSrc.includes(t),
-}));
-
-// Internal-link consistency: template must reference all key routes.
-KEY_LINKS.forEach((href) => {
-  templateChecks.push({
-    name: `BlogPost.tsx links to ${href}`,
-    ok: blogPostSrc.includes(`to="${href}"`),
-  });
-});
-
-// Related posts (3) requirement — check the code path exists.
-templateChecks.push({
-  name: "BlogPost.tsx renders related posts (.slice(0, 3))",
-  ok: blogPostSrc.includes(".slice(0, 3)"),
-});
-
-let allOk = true;
-console.log("\n=== Blog template checks ===");
-for (const c of templateChecks) {
-  console.log(`${c.ok ? "✅" : "❌"} ${c.name}`);
-  if (!c.ok) allOk = false;
-}
-
-console.log(`\n=== Per-post field checks (${posts.length} posts) ===`);
-const seenSlugs = new Set<string>();
-for (const p of posts) {
-  const rowChecks: Check[] = [
-    { name: "slug", ok: !!p.slug && /^[a-z0-9-]+$/.test(p.slug) },
-    { name: "unique slug", ok: !seenSlugs.has(p.slug) },
-    { name: "title <= 70 chars", ok: !!p.title && p.title.length <= 70, detail: `${p.title?.length}` },
-    { name: "excerpt (meta description) <= 160 chars", ok: !!p.excerpt && p.excerpt.length <= 160, detail: `${p.excerpt?.length}` },
-    { name: "date present", ok: !!p.date },
-    { name: "readTime present", ok: !!p.readTime },
-    { name: "tags >= 1", ok: Array.isArray(p.tags) && p.tags.length >= 1 },
-    { name: "body >= 2 paragraphs", ok: Array.isArray(p.body) && p.body.length >= 2 },
+  const checks = [
+    sitemap.includes("<loc>" + url + "</loc>"),
+    html.includes('rel="canonical" href="' + url + '"'),
+    (html.match(/<h1(?:\s|>)/g) ?? []).length === 1,
+    !/name="robots" content="[^"]*noindex/i.test(html),
+    /name="description" content="[^"]+"/.test(html),
+    html.includes('"@type":"Article"'),
+    html.includes('"@type":"BreadcrumbList"'),
+    !post.faqs?.length || html.includes('"@type":"FAQPage"'),
   ];
-  seenSlugs.add(p.slug);
-
-  const bad = rowChecks.filter((c) => !c.ok);
-  if (bad.length === 0) {
-    console.log(`✅ ${p.slug}`);
-  } else {
-    allOk = false;
-    console.log(`❌ ${p.slug}`);
-    bad.forEach((b) => console.log(`   - ${b.name}${b.detail ? ` (got ${b.detail})` : ""}`));
-  }
+  if (!checks.every(Boolean)) throw new Error("Rendered SEO check failed for " + path);
 }
 
-console.log(`\n${allOk ? "✅ All blog SEO checks passed." : "❌ Blog SEO audit failed."}`);
-process.exit(allOk ? 0 : 1);
+console.log("Verified " + posts.length + " prerendered articles and sitemap entries.");

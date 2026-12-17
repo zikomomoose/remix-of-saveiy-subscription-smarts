@@ -22,7 +22,7 @@ const truncate = (value: string, max: number) => {
 };
 
 export const canonicalForPath = (path = "/") => {
-  const cleanPath = path === "/" ? "" : `/${path.replace(/^\/+|\/+$/g, "")}`;
+  const cleanPath = `/${path.replace(/^\/+|\/+$/g, "")}`;
   return `${SITE_URL}${cleanPath}`;
 };
 
@@ -39,7 +39,7 @@ const Seo = ({
 }: SeoProps) => {
   const url = canonicalForPath(canonical?.replace(SITE_URL, "") || "/");
   const safeTitle = title;
-  const safeDescription = truncate(description, 155);
+  const safeDescription = truncate(description.trim(), 160);
   
   useEffect(() => {
     if (!notFound) return;

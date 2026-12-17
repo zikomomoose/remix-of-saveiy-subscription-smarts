@@ -1,6 +1,6 @@
 import { Link, useParams, Navigate } from "react-router-dom";
-import { motion } from "framer-motion";
 import Seo from "@/components/Seo";
+import Breadcrumbs, { breadcrumbSchema } from "@/components/Breadcrumbs";
 import { Check, X, TrendingDown, IndianRupee } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -156,6 +156,12 @@ const AlternativesPage = () => {
   const description = `Cheaper ${entry.service} alternatives for Indian users. Compare pricing, pros & cons, and yearly savings — plus how Saveiy tracks renewals automatically.`;
   const canonical = `https://saveiy.com/alternatives/${slug}`;
 
+  const breadcrumbs = [
+    { label: "Home", path: "/" },
+    { label: "Alternatives", path: "/alternatives" },
+    { label: entry.service, path: `/alternatives/${slug}` },
+  ];
+
   const topPick = entry.alternatives.find((a) => a.highlight) ?? entry.alternatives[0];
   const monthlySavings = Math.max(entry.serviceMonthlyINR - topPick.monthlyINR, 0);
   const yearlySavings = monthlySavings * 12;
@@ -185,15 +191,7 @@ const AlternativesPage = () => {
           },
           mainEntityOfPage: canonical,
           },
-          {
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: "https://saveiy.com/" },
-            { "@type": "ListItem", position: 2, name: "Alternatives", item: "https://saveiy.com/alternatives/netflix" },
-            { "@type": "ListItem", position: 3, name: entry.service, item: canonical },
-          ],
-          },
+          breadcrumbSchema(breadcrumbs),
           {
           "@context": "https://schema.org",
           "@type": "ItemList",
@@ -210,18 +208,13 @@ const AlternativesPage = () => {
       <Navbar />
 
       <main className="max-w-5xl mx-auto px-6 md:px-12 pt-28 pb-16">
-        <nav aria-label="Breadcrumb" className="text-[10px] font-mono uppercase tracking-widest text-primary mb-6">
-          <Link to="/" className="hover:underline">Home</Link> / Alternatives / {entry.category}
-        </nav>
+        <Breadcrumbs items={breadcrumbs} />
 
-        <motion.h1
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+        <h1
           className="font-display text-4xl md:text-6xl font-bold tracking-tighter leading-[0.95]"
         >
           {title}
-        </motion.h1>
+        </h1>
 
         <p className="mt-8 text-base md:text-lg text-muted-foreground leading-relaxed max-w-3xl">
           {entry.intro}
@@ -363,3 +356,38 @@ const AlternativesPage = () => {
 };
 
 export default AlternativesPage;
+
+const hubBreadcrumbs = [
+  { label: "Home", path: "/" },
+  { label: "Alternatives", path: "/alternatives" },
+];
+
+export function AlternativesHub() {
+  return (
+    <div className="min-h-screen bg-background">
+      <Seo
+        title="Subscription Alternatives in India | Saveiy"
+        description="Compare alternatives to popular subscriptions in India. Review prices and trade-offs before switching or renewing."
+        canonical="/alternatives"
+        jsonLd={breadcrumbSchema(hubBreadcrumbs)}
+      />
+      <Navbar />
+      <main className="mx-auto max-w-5xl px-6 pt-28 pb-16 md:px-12">
+        <Breadcrumbs items={hubBreadcrumbs} />
+        <h1 className="font-display text-4xl font-bold tracking-tight md:text-6xl">Subscription alternatives in India</h1>
+        <p className="mt-4 max-w-2xl text-muted-foreground">Compare plans and features before you renew or switch.</p>
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2">
+          {Object.entries(data).map(([slug, entry]) => (
+            <li key={slug}>
+              <Link className="block rounded-xl border border-border p-5 font-semibold hover:border-primary" to={`/alternatives/${slug}`}>
+                {entry.service} alternatives
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Link to="/cancel" className="mt-10 inline-block text-primary hover:underline">Find your cancellation guide</Link>
+      </main>
+      <Footer />
+    </div>
+  );
+}

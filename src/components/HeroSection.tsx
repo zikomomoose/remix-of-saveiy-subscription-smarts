@@ -37,48 +37,36 @@ const HeroSection = () => {
       />
 
       <div className="relative max-w-6xl mx-auto px-6 md:px-12 text-center">
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+        <p
           className="text-[10px] md:text-xs font-mono uppercase tracking-[0.35em] text-white/60 mb-8"
         >
           + made in india · privacy first · live on android
-        </motion.p>
+        </p>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        <h1
           className="font-display text-white tracking-tight leading-[1.02] font-semibold
                      text-4xl sm:text-5xl md:text-6xl lg:text-7xl max-w-5xl mx-auto text-center"
         >
           Know what's <span className="text-primary">renewing.</span>
-        </motion.h1>
+        </h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.15 }}
+        <p
           className="mt-8 text-base md:text-lg text-white/75 max-w-2xl mx-auto leading-relaxed text-center"
         >
           Saveiy is a recurring payment intelligence platform that helps you discover, track and
           manage subscriptions, UPI mandates and recurring expenses — and stop subscription creep
           before it charges you.
 
-        </motion.p>
+        </p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.25 }}
+        <div
           className="mt-10 flex flex-col items-center gap-3"
         >
           <DownloadCTA location="hero" />
           <p className="text-[10px] uppercase tracking-[0.25em] text-white/40">
             free to start · android live · iOS waitlist open
           </p>
-        </motion.div>
+        </div>
 
         <div className="relative mt-20 md:mt-24 h-[460px] md:h-[560px] flex items-end justify-center">
           <motion.div
