@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import Seo from "@/components/Seo";
+import { breadcrumbSchema } from "@/components/Breadcrumbs";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import DownloadCTA from "@/components/DownloadCTA";
@@ -54,6 +55,7 @@ const CancelHubPage = () => {
         description="Step-by-step guides to cancel subscriptions, UPI AutoPay mandates, card auto-debits, insurance renewals and more, checked against each provider's official help pages."
         canonical="https://saveiy.com/cancel"
         noindex={!!appName}
+        jsonLd={breadcrumbSchema([{ label: "Home", path: "/" }, { label: "Cancel guides", path: "/cancel" }])}
       />
       <Navbar />
 

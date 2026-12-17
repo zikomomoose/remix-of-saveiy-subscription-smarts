@@ -17,7 +17,8 @@ const staticRoutes: PublicRoute[] = [
   { path: "/terms", lastmod: "2026-03-15", indexable: true },
   { path: "/blog", lastmod: "2026-09-27", indexable: true },
   { path: "/cancel", lastmod: "2026-12-09", indexable: true },
-  { path: "/delete", lastmod: "2026-09-27", indexable: false },
+  { path: "/delete", lastmod: "2026-09-27", indexable: true },
+  { path: "/alternatives", lastmod: "2026-12-17", indexable: true },
 ];
 
 const toIsoDate = (date: string) => new Date(`${date} 00:00:00 UTC`).toISOString().slice(0, 10);
@@ -27,7 +28,7 @@ export const publicRoutes: PublicRoute[] = [
   ...posts.map((post) => ({
     path: `/blog/${post.slug}`,
     lastmod: toIsoDate(post.lastUpdated || post.date),
-    indexable: !post.noindex,
+    indexable: true,
   })),
   ...alternativeSlugs.map((slug) => ({
     path: `/alternatives/${slug}`,

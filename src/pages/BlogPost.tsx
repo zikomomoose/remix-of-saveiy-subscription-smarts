@@ -1,9 +1,8 @@
 import Seo from "@/components/Seo";
 import DownloadCTA from "@/components/DownloadCTA";
+import Breadcrumbs, { breadcrumbSchema } from "@/components/Breadcrumbs";
 import { PLAY_STORE_URL } from "@/lib/app-links";
 import { Link, useParams, Navigate } from "react-router-dom";
-import { motion } from "framer-motion";
-import { ArrowLeft } from "lucide-react";
 import { useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -34,13 +33,21 @@ const renderInline = (text: string) => {
   });
 };
 
-const BlogPost = () => {
-  const { slug } = useParams();
-  const redirectTo = slug ? blogSlugRedirects[slug] : undefined;
-  if (redirectTo) return <Navigate to={`/blog/${redirectTo}`} replace />;
-  const post = posts.find((p) => p.slug === slug);
-  if (!post) return <NotFound />;
+const author = {
+  name: "Rahul Khurana",
+  jobTitle: "Co-founder & CEO",
+  profile: "/about#team",
+  sameAs: "https://www.linkedin.com/in/rahul-khurana1/",
+  bio: "Rahul Khurana is the co-founder and CEO of Saveiy. He leads product and engineering for the subscription tracker.",
+};
+
+const Article = ({ post }: { post: (typeof posts)[number] }) => {
   const url = `https://saveiy.com/blog/${post.slug}`;
+  const breadcrumbs = [
+    { label: "Home", path: "/" },
+    { label: "Blog", path: "/blog" },
+    { label: post.title, path: `/blog/${post.slug}` },
+  ];
 
   // Related posts: same tag overlap, exclude current, take up to 3
   const related = posts
@@ -64,7 +71,6 @@ const BlogPost = () => {
         }
         description={post.excerpt}
         canonical={url}
-        noindex={post.noindex}
         type="article"
         keywords={post.tags.join(", ")}
         jsonLd={[
@@ -78,24 +84,17 @@ const BlogPost = () => {
           keywords: post.tags.join(", "),
           author: {
             "@type": "Person",
-            name: "Rahul Khurana",
-            jobTitle: "Co-founder & CEO",
-            url: "https://saveiy.com/about#team",
-            sameAs: "https://www.linkedin.com/in/rahul-khurana1/",
+            name: author.name,
+            jobTitle: author.jobTitle,
+            url: `https://saveiy.com${author.profile}`,
+            sameAs: author.sameAs,
+            description: author.bio,
           },
           publisher: { "@type": "Organization", name: "Saveiy", legalName: "Corewave Innovations Pvt. Ltd.", url: "https://saveiy.com" },
           mainEntityOfPage: { "@type": "WebPage", "@id": url },
           url,
           },
-          {
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: "https://saveiy.com/" },
-            { "@type": "ListItem", position: 2, name: "Blog", item: "https://saveiy.com/blog" },
-            { "@type": "ListItem", position: 3, name: post.title, item: url },
-          ],
-          },
+          breadcrumbSchema(breadcrumbs),
           ...(post.faqs && post.faqs.length > 0 ? [{
             "@context": "https://schema.org",
             "@type": "FAQPage",
@@ -110,10 +109,8 @@ const BlogPost = () => {
       <Navbar />
       <main className="pt-28 md:pt-36 pb-20">
         <article className="max-w-3xl mx-auto px-6">
-          <Link to="/blog" className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.18em] text-primary hover:text-primary/80 mb-8">
-            <ArrowLeft size={14} /> All posts
-          </Link>
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+          <Breadcrumbs items={breadcrumbs} />
+          <div>
             <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-muted-foreground">Published {post.date} · {post.readTime} · Last updated: {post.lastUpdated || post.date}</p>
             <h1 className="mt-4 font-display text-4xl md:text-6xl tracking-tight leading-[1.02]">{post.title}</h1>
             <p className="mt-6 text-lg text-muted-foreground leading-relaxed">{post.excerpt}</p>
@@ -188,10 +185,16 @@ const BlogPost = () => {
               </section>
             )}
 
+            <aside className="mt-12 border-y border-border py-6" aria-labelledby="author-heading">
+              <h2 id="author-heading" className="text-sm font-semibold">About the author</h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{author.bio}</p>
+              <Link to={author.profile} className="mt-2 inline-block text-sm text-primary hover:underline">About Rahul and the team</Link>
+            </aside>
+
             <div className="mt-14 border-t border-border pt-8">
               <DownloadCTA location="blog_post" align="start" />
             </div>
-          </motion.div>
+          </div>
         </article>
       </main>
 
@@ -215,5 +218,11 @@ const BlogPost = () => {
   );
 };
 
-export default BlogPost;
+export default function BlogPost() {
+  const { slug } = useParams();
+  const redirectTo = slug && Object.prototype.hasOwnProperty.call(blogSlugRedirects, slug) ? blogSlugRedirects[slug] : undefined;
+  if (redirectTo) return <Navigate to={`/blog/${redirectTo}`} replace />;
+  const post = posts.find((entry) => entry.slug === slug);
+  return post ? <Article post={post} /> : <NotFound />;
+}
 

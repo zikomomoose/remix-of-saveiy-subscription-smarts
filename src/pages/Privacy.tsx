@@ -1,9 +1,11 @@
+import Breadcrumbs, { breadcrumbSchema } from "@/components/Breadcrumbs";
 import Seo from "@/components/Seo";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+
+const breadcrumbs = [{ label: "Home", path: "/" }, { label: "Privacy", path: "/privacy" }];
 
 const Privacy = () => (
   <div className="min-h-screen bg-background">
@@ -11,13 +13,15 @@ const Privacy = () => (
       title="Privacy Policy | Saveiy"
       description="How Saveiy collects, uses, and protects your data. DPDP Act 2023 compliant. Read-only access. We never sell your data."
       canonical="https://saveiy.com/privacy"
+      jsonLd={breadcrumbSchema(breadcrumbs)}
     />
     <Navbar />
     <main className="max-w-3xl mx-auto px-6 pt-24 pb-16">
       <Link to="/" className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.1em] text-primary hover:text-primary/80 mb-8 transition-colors">
         <ArrowLeft size={14} /> Back
       </Link>
-      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
+      <Breadcrumbs items={breadcrumbs} />
+      <div>
         <h1 className="font-display text-3xl md:text-4xl font-bold tracking-tight mb-2">Privacy Policy</h1>
         <p className="text-sm text-muted-foreground mb-8">Last Updated: 5 December, 2026</p>
 
@@ -152,7 +156,7 @@ const Privacy = () => (
           Email: <a href="mailto:support@saveiy.com" className="text-primary hover:underline">support@saveiy.com</a><br />
           Website: <a href="https://www.saveiy.com" className="text-primary hover:underline">https://www.saveiy.com</a></p>
         </div>
-      </motion.div>
+      </div>
     </main>
     <Footer />
   </div>

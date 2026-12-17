@@ -1,8 +1,8 @@
 // Redirect map for legacy or renamed blog slugs.
 // Add entries as: "old-slug": "new-slug"
-// Used by <BlogPost /> — an old slug 302s to the new canonical URL.
+// The build publishes permanent redirects, and client navigation uses the same map.
 export const blogSlugRedirects: Record<string, string> = {
-  // examples — replace with real renames when needed
+  "who-is-charging-my-upi-autopay-india": "find-active-upi-autopay-mandates",
   "subscription-manager-app": "subscription-manager-app-in-india",
   "upi-autopay-mandates-india-guide": "find-active-upi-autopay-mandates",
 };

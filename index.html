@@ -11,21 +11,29 @@
         var isAutomated = navigator.webdriver === true ||
           /HeadlessChrome|Lighthouse|Puppeteer|Playwright|PhantomJS|bot|crawler|spider|crawling|preview/i.test(ua);
         if (isAutomated) return;
-        var s = document.createElement("script");
-        s.async = true;
-        s.src = "https://www.googletagmanager.com/gtag/js?id=G-BJJ5XSZCZ5";
-        document.head.appendChild(s);
         gtag('js', new Date());
         gtag('config', 'G-BJJ5XSZCZ5');
+        window.addEventListener("load", function () {
+          var loadAnalytics = function () {
+            var script = document.createElement("script");
+            script.async = true;
+            script.src = "https://www.googletagmanager.com/gtag/js?id=G-BJJ5XSZCZ5";
+            document.head.appendChild(script);
+          };
+          if (window.requestIdleCallback) {
+            window.requestIdleCallback(loadAnalytics, { timeout: 2000 });
+          } else {
+            window.setTimeout(loadAnalytics, 0);
+          }
+        }, { once: true });
       })();
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="author" content="Saveiy" />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://saveiy.com/og-image.png">
-    <meta name="twitter:image" content="https://saveiy.com/og-image.png">
-    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@300..800&amp;family=Sora:wght@300..800&amp;display=optional" />
 
 </head>
 

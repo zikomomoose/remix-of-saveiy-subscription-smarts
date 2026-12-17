@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-const logoDark = "/saveiy-logo.png";
-const logoLight = "/saveiy-logo-white.png";
+const logoDark = "/saveiy-logo.webp";
+const logoLight = "/saveiy-logo-white.webp";
 import { trackButtonClick } from "@/lib/analytics";
 import { PLAY_STORE_URL } from "@/lib/app-links";
 import IosWaitlistModal from "@/components/IosWaitlistModal";
@@ -67,7 +67,7 @@ const Navbar = () => {
           </button>
 
           <Link to="/" className="flex items-center gap-2 absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0" aria-label="Saveiy home">
-            <img src={dark ? logoLight : logoDark} alt="Saveiy" className="h-9 md:h-11 w-auto" />
+            <img src={dark ? logoLight : logoDark} alt="Saveiy" width={420} height={258} decoding="async" className="h-9 md:h-11 w-auto" />
           </Link>
 
           <div className={`hidden md:flex items-center gap-7 ${fg}`}>
@@ -101,7 +101,7 @@ const Navbar = () => {
           >
             <div className="flex items-center justify-between h-16 md:h-20 px-5 md:px-10 border-b border-white/10">
               <Link to="/" onClick={() => setOpen(false)} className="flex items-center gap-2">
-                <img src={logoLight} alt="Saveiy" className="h-10 md:h-12 w-auto" />
+                <img src={logoLight} alt="Saveiy" width={420} height={258} decoding="async" className="h-10 md:h-12 w-auto" />
               </Link>
               <button onClick={() => setOpen(false)} aria-label="Close menu" className="border border-white/20 rounded-md p-2 hover:bg-white/5">
                 <X size={20} />

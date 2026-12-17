@@ -1,4 +1,5 @@
 import Seo from "@/components/Seo";
+import Breadcrumbs, { breadcrumbSchema } from "@/components/Breadcrumbs";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Sparkles } from "lucide-react";
@@ -7,20 +8,23 @@ import Footer from "@/components/Footer";
 import { posts } from "@/data/posts";
 
 const featured = posts.filter((p) => p.featured).slice(0, 3);
-const rest = posts.filter((p) => !p.featured);
+const rest = posts.filter((post) => !featured.includes(post));
+const breadcrumbs = [{ label: "Home", path: "/" }, { label: "Blog", path: "/blog" }];
 
 const Blog = () => (
   <div className="min-h-screen bg-background">
     <Seo
       title="Saveiy Blog — Subscription Manager Guides (India)"
-      description="Guides on the best expense tracker apps in India 2026, subscription manager apps for UPI AutoPay, and how to stop subscription creep on recurring bills."
-      canonical="https://saveiy.com/blog"
+      description="Learn to track subscriptions, cancel UPI AutoPay mandates, and compare expense trackers in India. Follow practical guides from Saveiy."
+      canonical="/blog"
+      jsonLd={breadcrumbSchema(breadcrumbs)}
     />
     <Navbar />
     <main className="pt-28 md:pt-36">
       {/* SEO landing header */}
       <section className="max-w-6xl mx-auto px-6 md:px-12">
         <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-primary mb-5">+ field notes</p>
+        <Breadcrumbs items={breadcrumbs} />
         <h1 className="font-display text-4xl md:text-6xl tracking-tight leading-[1.02] max-w-4xl">
           Best Expense Tracker &amp; <span className="text-primary">Subscription Manager App</span> Guides for India.
         </h1>
@@ -54,7 +58,7 @@ const Blog = () => (
             {featured.map((p, i) => (
               <motion.div
                 key={p.slug}
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.5, delay: i * 0.05 }}
@@ -85,7 +89,7 @@ const Blog = () => (
           {rest.map((p, i) => (
             <motion.div
               key={p.slug}
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.5, delay: (i % 4) * 0.05 }}

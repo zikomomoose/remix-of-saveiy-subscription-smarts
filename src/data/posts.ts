@@ -10,7 +10,6 @@ export type BlogPost = {
   body: string[]; // paragraphs / markdown-lite blocks
   faqs?: BlogFAQ[];
   featured?: boolean;
-  noindex?: boolean;
   lastUpdated?: string; // surface on Blog index above the fold
 };
 
@@ -118,55 +117,6 @@ export const posts: BlogPost[] = [
     ],
   },
   {
-    slug: "who-is-charging-my-upi-autopay-india",
-    title: "Who Is Charging My UPI AutoPay? Find Every Active Mandate",
-    date: "Oct 26, 2026",
-    lastUpdated: "Oct 26, 2026",
-    readTime: "5 min",
-    excerpt: "Discover who is charging your UPI AutoPay every month. Learn how to check active mandates in your banking and payment apps quickly and safely.",
-    tags: ["UPI AutoPay", "Banking", "How-To", "Subscriptions"],
-    body: [
-      "Finding an unexpected money deduction from your bank account can cause sudden worry. Many people in India open their bank statements and ask who is charging my upi autopay without remembering setting up a recurring payment. UPI AutoPay makes regular bill payments easy, but it also makes it very easy to forget which apps or services have permission to take money from your account every month.",
-      "Quick answer: You can find who is charging your UPI AutoPay by checking the mandate section inside your UPI payment apps like PhonePe, Google Pay, or Paytm, or directly through your bank app. Checking these lists takes just a few minutes and shows every active recurring payment linked to your UPI ID.",
-      "## Check Your UPI AutoPay Mandates in PhonePe",
-      "PhonePe is one of the most common apps used for setting up recurring UPI payments in India. If you used PhonePe to approve a subscription or utility bill, your active mandate will be listed clearly inside the app settings.",
-      "1. Open the PhonePe app on your Android smartphone.",
-      "2. Tap on your profile picture or icon in the top left corner of the screen.",
-      "3. Scroll down to the Payment Settings section and look for the Autopay option.",
-      "4. Tap on Autopay to view a complete list of your active, paused, and completed mandates.",
-      "5. Tap on any specific listing to see the merchant name, the exact amount being charged, the billing frequency, and the next renewal date.",
-      "What to do if the option is missing: In some versions of the app, Autopay might be located under the History tab or inside your profile settings under a slightly different menu name. You can also use the search bar at the top of the app to search for Autopay.",
-      "What happens after: Once you open the mandate view, you will see the exact merchant who holds the permission to debit your account. You can choose to pause or cancel the mandate directly from this screen if you no longer wish to use the service.",
-      "## Check Active UPI Mandates in Google Pay",
-      "Google Pay also handles recurring mandates for various streaming services, software tools, and utility providers. Finding your active mandates here only takes a few taps.",
-      "1. Open the Google Pay app on your device.",
-      "2. Tap your profile picture in the top right corner of the home screen.",
-      "3. Scroll down and tap on the Autopay or Mandates section.",
-      "4. Review the list of active agreements shown on the screen to identify which merchant is currently charging your account.",
-      "What to do if the option is missing: If you cannot find the Autopay menu in your profile, tap on your bank account tile inside Google Pay and look for recurring payment settings there.",
-      "What happens after: Tapping an individual mandate reveals details like the start date, maximum amount per transaction, and the UPI handle of the merchant. For more tips on managing recurring expenses, read our guide on how to track all your subscriptions in one place.",
-      "## Check UPI Mandates Through Your Bank App",
-      "Sometimes payments are set up directly through a net banking portal or a dedicated bank mobile application rather than a third-party UPI app. Most major Indian banks provide a dedicated section to view and manage these standing instructions.",
-      "1. Open your bank mobile application and log in using your MPIN or biometric authentication.",
-      "2. Look for a section named UPI, Payments, or Service Requests.",
-      "3. Find the sub-menu labeled Mandates, Standing Instructions, or UPI AutoPay.",
-      "4. View the active list to identify the business entity collecting the funds.",
-      "What to do if the option is missing: If your bank app does not show a clear UPI mandate list, you can check your passbook or statement history for recurring transaction descriptions or merchant UPI handles. You can also read more about this in our guide on how to find and audit forgotten recurring charges safely.",
-      "What happens after: Identifying the merchant through your bank helps you understand which service is pulling money. If you want a broader view of your monthly commitments, you might also want to learn about subscription creep and how to stop it.",
-      "## Track All Your Recurring Payments Automatically",
-      "Manually checking multiple apps every month can become tiring. This is where dedicated tracking tools can simplify your financial life without compromising your personal security.",
-      "Saveiy is an Android app by Corewave Innovations Pvt. Ltd., Made in India, that helps you find subscriptions and recurring payments, including UPI AutoPay payments, by using AI on payment-related SMS and email messages. The app tracks subscription name, amount, billing frequency, and next renewal date, shows monthly spend by category, and helps users keep track of upcoming renewals and free trials. It also suggests alternative services or plans that may cost less and shows relevant offers. Saveiy never asks for UPI PIN, net-banking password, or card number, and cannot move money. Saveiy holds DPIIT Startup India recognition, was incubated at SCIE Pune, and is recognised under iStart Rajasthan, and is built in line with DPDP Act 2023.",
-      "## हिंदी में",
-      "अपने यूपीआई ऑटोपे का पता लगाने के लिए अपने भुगतान ऐप में जाएं। फोनपे या गूगल पे खोलें, अपनी प्रोफ़ाइल में जाएं, और ऑटोपे या मैंडेट विकल्प पर टैप करें। इससे आपको उन सभी मर्चेंट की सूची मिल जाएगी जो आपके खाते से पैसे काट रहे हैं। सेवइय एंड्रॉइड ऐप आपके एसएमएस और ईमेल को पढ़कर इन सभी भुगतानों को आसानी से ट्रैक करने में मदद करता है।",
-    ],
-    faqs: [
-      { q: "How do I find out which app set up my UPI AutoPay?", a: "You can check the active mandates section inside the specific UPI app you used to set up the payment, such as PhonePe, Google Pay, or Paytm. Each app maintains a dedicated list of all active recurring instructions." },
-      { q: "Can I see UPI AutoPay mandates inside my bank app?", a: "Yes. Most Indian bank apps have a section under UPI services or standing instructions where you can view and manage all active UPI AutoPay mandates linked to your account." },
-      { q: "Does Saveiy require my UPI PIN to track my AutoPay mandates?", a: "No. Saveiy never asks for your UPI PIN, net-banking password, or card number, and it cannot move any money from your bank account." },
-      { q: "What information does Saveiy show about my recurring payments?", a: "Saveiy tracks the subscription name, amount, billing frequency, and next renewal date, while also organizing your monthly spend by category and alerting you to upcoming renewals." },
-    ],
-  },
-  {
     slug: "best-expense-tracker-apps-in-india-2026",
     title: "Best Expense Tracker Apps in India 2026",
     date: "Jul 12, 2026",
@@ -220,7 +170,6 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "what-is-subscription-creep",
-    noindex: true,
     title: "What is Subscription Creep and How Do You Stop It?",
     date: "Jul 12, 2026",
     lastUpdated: "Jul 12, 2026",
@@ -253,7 +202,6 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "guide-to-managing-fixed-monthly-expenses",
-    noindex: true,
     title: "The Complete Guide to Managing Fixed Monthly Expenses",
     date: "Jul 12, 2026",
     lastUpdated: "Jul 12, 2026",
@@ -271,7 +219,6 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "monthly-bill-tracking-calendar",
-    noindex: true,
     title: "Monthly Bill Tracking Calendar",
     date: "Jul 12, 2026",
     lastUpdated: "Jul 12, 2026",
@@ -287,7 +234,6 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "fixed-expense-tracker-app",
-    noindex: true,
     title: "What to Look For in a Fixed Expense Tracker App",
     date: "Jul 12, 2026",
     lastUpdated: "Jul 12, 2026",
@@ -306,7 +252,6 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "free-trial-countdown-reminder",
-    noindex: true,
     title: "Why You Need a Free Trial Countdown Reminder",
     date: "Jul 12, 2026",
     lastUpdated: "Jul 12, 2026",
@@ -321,7 +266,6 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "saas-subscription-dashboard",
-    noindex: true,
     title: "Building a SaaS Subscription Dashboard for Individuals and Teams",
     date: "Jul 12, 2026",
     lastUpdated: "Jul 12, 2026",
@@ -337,7 +281,6 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "utility-bill-due-date-alerts",
-    noindex: true,
     title: "Utility Bill Due Date Alerts",
     date: "Jul 12, 2026",
     lastUpdated: "Jul 12, 2026",
@@ -352,7 +295,6 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "rocket-money-alternatives-free",
-    noindex: true,
     title: "Rocket Money Alternatives",
     date: "Jul 12, 2026",
     lastUpdated: "Jul 12, 2026",
@@ -367,7 +309,6 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "monarch-money-alternative-privacy",
-    noindex: true,
     title: "Monarch Money Alternatives for Privacy-Conscious Users",
     date: "Jul 12, 2026",
     lastUpdated: "Jul 12, 2026",
@@ -399,7 +340,6 @@ export const posts: BlogPost[] = [
 
   {
     slug: "cheaper-indian-alternatives-to-popular-saas",
-    noindex: true,
     title: "10 Cheaper Indian Alternatives to Popular Global SaaS Tools",
     date: "Jun 17, 2026",
     lastUpdated: "Jun 17, 2026",
@@ -435,7 +375,6 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "dpdp-act-2023-what-it-means-for-you",
-    noindex: true,
     title: "India's DPDP Act 2023",
     date: "Jun 17, 2026",
     lastUpdated: "Jun 17, 2026",
@@ -452,7 +391,6 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "subscription-creep-the-hidden-tax",
-    noindex: true,
     title: "Subscription Creep: The Hidden Tax on the Indian Middle",
     date: "Jun 17, 2026",
     lastUpdated: "Jun 17, 2026",
@@ -467,7 +405,6 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "account-aggregator-framework-explained",
-    noindex: true,
     title: "India's Account Aggregator Framework, Explained Simply",
     date: "Jun 17, 2026",
     lastUpdated: "Jun 17, 2026",
@@ -482,7 +419,6 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "credit-card-auto-debit-rbi-rules-2026",
-    noindex: true,
     title: "RBI Credit Card Auto-Debit Rules in 2026: What to Know",
     date: "Jun 18, 2026",
     lastUpdated: "Jun 18, 2026",
@@ -497,7 +433,6 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "free-trial-traps-india-2026",
-    noindex: true,
     title: "The 7 Free-Trial Traps Every Indian Falls For",
     date: "Jun 18, 2026",
     lastUpdated: "Jun 18, 2026",
@@ -512,7 +447,6 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "ott-bundles-vs-individual-india",
-    noindex: true,
     title: "OTT Bundles vs Individual Subscriptions in India",
     date: "Jun 18, 2026",
     lastUpdated: "Jun 18, 2026",
@@ -527,7 +461,6 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "gst-on-digital-subscriptions-india",
-    noindex: true,
     title: "GST on Digital Subscriptions: Why Netflix Costs 18% More",
     date: "Jun 18, 2026",
     lastUpdated: "Jun 18, 2026",
@@ -542,7 +475,6 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "spend-tracking-vs-subscription-tracking",
-    noindex: true,
     title: "Spend Tracking vs Subscription Tracking: Why You Need Both",
     date: "Jun 18, 2026",
     lastUpdated: "Jun 18, 2026",
@@ -578,7 +510,6 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "hidden-subscriptions-draining-money",
-    noindex: true,
     title: "Hidden Subscriptions That Are Quietly Draining Your Money",
     date: "Jul 19, 2026",
     lastUpdated: "Jul 19, 2026",
@@ -614,7 +545,6 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "monthly-vs-annual-subscriptions-which-saves-more",
-    noindex: true,
     title: "Monthly vs Annual Subscriptions: Which Actually Saves More?",
     date: "Jul 19, 2026",
     lastUpdated: "Jul 19, 2026",
@@ -630,7 +560,6 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "subscription-fatigue-what-it-is",
-    noindex: true,
     title: "Subscription Fatigue: What It Is and How to Avoid It",
     date: "Jul 19, 2026",
     lastUpdated: "Jul 19, 2026",
@@ -687,7 +616,6 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "amazon-prime-vs-prime-lite-india",
-    noindex: true,
     title: "Amazon Prime vs Prime Lite in India: Which One to Get",
     date: "Jul 19, 2026",
     lastUpdated: "Jul 19, 2026",
@@ -703,7 +631,6 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "jiohotstar-plans-2026",
-    noindex: true,
     title: "JioHotstar Plans 2026: Prices, Features & Sports Coverage",
     date: "Jul 19, 2026",
     lastUpdated: "Jul 19, 2026",
@@ -723,7 +650,6 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "youtube-premium-worth-it-india",
-    noindex: true,
     title: "Is YouTube Premium Worth It in India in 2026?",
     date: "Jul 19, 2026",
     lastUpdated: "Jul 19, 2026",
@@ -739,7 +665,6 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "spotify-premium-vs-free-india",
-    noindex: true,
     title: "Spotify Premium vs Free in India: Is It Worth Upgrading?",
     date: "Jul 19, 2026",
     lastUpdated: "Jul 19, 2026",
@@ -754,7 +679,6 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "apple-music-vs-spotify-india",
-    noindex: true,
     title: "Apple Music vs Spotify in India: Which Should You Pick?",
     date: "Jul 19, 2026",
     lastUpdated: "Jul 19, 2026",
@@ -972,9 +896,9 @@ export const posts: BlogPost[] = [
     slug: "find-active-upi-autopay-mandates",
     title: "Who Is Charging My UPI AutoPay? Find Every Active Mandate",
     date: "Jul 19, 2026",
-    lastUpdated: "Oct 5, 2026",
+    lastUpdated: "Dec 17, 2026",
     readTime: "6 min",
-    excerpt: "See every live UPI AutoPay mandate in one place with NPCI's UPI Help portal, work out which company is behind an unknown merchant name, and stop it.",
+    excerpt: "Find who is charging your UPI AutoPay, see active mandates in PhonePe, Google Pay and Paytm, and identify unfamiliar merchants from your statement.",
     tags: ["UPI AutoPay", "India", "Guides"],
     body: [
       "Seeing a UPI AutoPay debit you don't recognise? Each UPI app only shows the mandates you approved inside it, so a mandate can easily hide in an app you rarely open. NPCI's official UPI Help portal can show mandates across apps. This guide shows how to list every active mandate, and how to work out who is actually charging you.",
@@ -997,6 +921,8 @@ export const posts: BlogPost[] = [
       "## After you find it",
       "Revoking a mandate stops future debits but does not cancel the service or refund past payments, so also cancel inside the merchant's app. Step-by-step help: [how to cancel any UPI AutoPay mandate](/blog/how-to-cancel-upi-autopay).",
       "Saveiy consolidates this into one screen: every active mandate, its cap, its next trigger date, and a one-tap deep link to the exact app where it lives. Most users find 2–4 mandates they'd forgotten about on the first scan.",
+      "## If a mandate is missing from the list",
+      "Check the bank account and UPI app you used to approve the payment. Look under standing instructions in your bank app, and search the app for AutoPay if the option moved. Then match the bank statement entry against the mandate amount and merchant. [Track all recurring charges in one place](/blog/how-to-track-all-your-subscriptions-in-one-place) to keep a record of what you find.",
     ],
     faqs: [
       { q: "Who is charging my UPI AutoPay?", a: "Open the mandate in your UPI app or on upihelp.npci.org.in and note the merchant name and UMN. The name is often the company's legal name or payment partner, so search it, check your email and SMS for receipts, and look at Google Play subscriptions. If you still can't identify it, revoke it and report it to your bank." },
@@ -1163,7 +1089,6 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "subscription-economy-statistics-2026",
-    noindex: true,
     title: "Subscription Economy Statistics 2026",
     date: "Jul 19, 2026",
     lastUpdated: "Jul 19, 2026",
@@ -1181,7 +1106,6 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "ott-statistics-india-2026",
-    noindex: true,
     title: "OTT Statistics India 2026",
     date: "Jul 19, 2026",
     lastUpdated: "Jul 19, 2026",

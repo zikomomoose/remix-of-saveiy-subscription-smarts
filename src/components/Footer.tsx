@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Award, Building2, Instagram, Linkedin, Lock, ShieldCheck } from "lucide-react";
-const logo = "/saveiy-logo-white.png";
+const logo = "/saveiy-logo-white.webp";
 import PlayStoreButton from "@/components/PlayStoreButton";
 import IosWaitlistModal from "@/components/IosWaitlistModal";
 
@@ -27,7 +27,7 @@ const Footer = () => {
 
         <div className="grid md:grid-cols-3 gap-10 items-start border-t border-white/10 pt-12">
           <div className="flex items-start gap-3">
-            <img src={logo} alt="Saveiy logo" className="h-12 md:h-14 w-auto" />
+            <img src={logo} alt="" width={420} height={258} loading="lazy" decoding="async" className="h-12 md:h-14 w-auto" />
             <div>
               <div className="font-display text-2xl leading-none">Saveiy</div>
               <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-white/40">
@@ -46,6 +46,7 @@ const Footer = () => {
               <Link to="/how-it-works" className="block text-white/85 hover:text-primary transition-colors">How it works</Link>
               <Link to="/blog" className="block text-white/85 hover:text-primary transition-colors">Blog</Link>
               <Link to="/cancel" className="block text-white/85 hover:text-primary transition-colors">Cancel guides</Link>
+              <Link to="/alternatives" className="block text-white/85 hover:text-primary transition-colors">Alternatives</Link>
             </div>
             <div className="space-y-3">
               <p className="text-white/40">Company</p>
@@ -53,6 +54,7 @@ const Footer = () => {
               <Link to="/about#team" className="block text-white/85 hover:text-primary transition-colors">Team</Link>
               <Link to="/privacy" className="block text-white/85 hover:text-primary transition-colors">Privacy</Link>
               <Link to="/terms" className="block text-white/85 hover:text-primary transition-colors">Terms</Link>
+              <Link to="/delete" className="block text-white/85 hover:text-primary transition-colors">Delete account</Link>
             </div>
           </div>
 

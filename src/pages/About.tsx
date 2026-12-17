@@ -1,12 +1,14 @@
+import Breadcrumbs, { breadcrumbSchema } from "@/components/Breadcrumbs";
 import Seo from "@/components/Seo";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Building2, Award, ShieldCheck, Lock, Users, Target } from "lucide-react";
-import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import DownloadCTA from "@/components/DownloadCTA";
 import TeamSection from "@/components/TeamSection";
 import { PLAY_STORE_URL } from "@/lib/app-links";
 import Footer from "@/components/Footer";
+
+const breadcrumbs = [{ label: "Home", path: "/" }, { label: "About", path: "/about" }];
 
 const About = () => {
   const organizationLd = {
@@ -42,7 +44,7 @@ const About = () => {
         title="About Saveiy | Subscription Manager App India"
         description="Saveiy is an India-built subscription manager for UPI AutoPay, cards and recurring bills. Startup India certified and recognised under iStart Rajasthan."
         canonical="https://saveiy.com/about"
-        jsonLd={organizationLd}
+        jsonLd={[organizationLd, breadcrumbSchema(breadcrumbs)]}
       />
       <Navbar />
       <main className="max-w-4xl mx-auto px-6 pt-24 pb-20">
@@ -50,7 +52,8 @@ const About = () => {
           <ArrowLeft size={14} /> Back
         </Link>
 
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+        <Breadcrumbs items={breadcrumbs} />
+        <div>
           <p className="text-[10px] font-mono uppercase tracking-widest text-primary mb-4">About / Company</p>
           <h1 className="font-display text-4xl md:text-6xl font-bold tracking-tighter leading-[0.95] mb-8">
             Built in India, <span className="text-primary">for India.</span>
@@ -146,7 +149,7 @@ const About = () => {
           <div className="mt-14 pt-8 border-t border-border">
             <DownloadCTA location="about_footer" tone="light" align="start" />
           </div>
-        </motion.div>
+        </div>
         <TeamSection />
       </main>
       <Footer />

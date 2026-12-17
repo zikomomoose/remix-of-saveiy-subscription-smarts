@@ -1,8 +1,11 @@
+import Breadcrumbs, { breadcrumbSchema } from "@/components/Breadcrumbs";
 import Seo from "@/components/Seo";
 import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import DownloadCTA from "@/components/DownloadCTA";
+
+const breadcrumbs = [{ label: "Home", path: "/" }, { label: "How it works", path: "/how-it-works" }];
 
 const steps = [
   { n: "01", title: "Connect securely", body: "Sign in with Google and (optionally) link your accounts via India's regulated Account Aggregator framework. Read-only, consent-driven — we never store passwords or card numbers." },
@@ -17,10 +20,12 @@ const HowItWorks = () => (
       title="How It Works — Saveiy"
       description="See how Saveiy detects recurring charges across UPI, cards and email, predicts renewals, and helps you cancel or switch in two taps."
       canonical="https://saveiy.com/how-it-works"
+      jsonLd={breadcrumbSchema(breadcrumbs)}
     />
     <Navbar />
     <main className="pt-28 md:pt-36">
       <section className="max-w-6xl mx-auto px-6 md:px-12">
+        <Breadcrumbs items={breadcrumbs} />
         <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-primary mb-5">+ how it works</p>
         <h1 className="font-display text-5xl md:text-7xl lg:text-8xl tracking-tight leading-[0.95] max-w-4xl">
           Four steps. <span className="text-primary">Total clarity.</span>
