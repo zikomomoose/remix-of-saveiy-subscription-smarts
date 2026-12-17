@@ -9,7 +9,7 @@ export type PublicRoute = {
 };
 
 const staticRoutes: PublicRoute[] = [
-  { path: "/", lastmod: "2026-09-27", indexable: true },
+  { path: "/", lastmod: "2026-12-18", indexable: true },
   { path: "/product", lastmod: "2026-09-27", indexable: true },
   { path: "/how-it-works", lastmod: "2026-09-27", indexable: true },
   { path: "/about", lastmod: "2026-09-27", indexable: true },

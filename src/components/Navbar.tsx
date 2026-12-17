@@ -55,7 +55,7 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-300 ${base}`}>
+      <nav className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-300 ${onHome ? "premium-home__nav" : ""} ${base}`}>
         <div className="max-w-7xl mx-auto px-5 md:px-10 flex items-center justify-between h-16 md:h-20">
           <button
             onClick={() => setOpen(true)}
@@ -66,8 +66,9 @@ const Navbar = () => {
             <span className="hidden sm:inline">Menu</span>
           </button>
 
-          <Link to="/" className="flex items-center gap-2 absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0" aria-label="Saveiy home">
+          <Link to="/" className={`flex items-center gap-2 absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 ${onHome ? "premium-home__brand" : ""}`} aria-label={onHome ? "Saveiy home. Know what’s renewing" : "Saveiy home"}>
             <img src={dark ? logoLight : logoDark} alt="Saveiy" width={420} height={258} decoding="async" className="h-9 md:h-11 w-auto" />
+            {onHome && <span className="premium-home__tagline">Know what’s renewing</span>}
           </Link>
 
           <div className={`hidden md:flex items-center gap-7 ${fg}`}>
@@ -79,11 +80,11 @@ const Navbar = () => {
           </div>
 
           <a
-            href={PLAY_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackButtonClick("download_android", "navbar")}
-            className={`px-4 md:px-5 py-2 md:py-2.5 text-[10px] md:text-[11px] uppercase tracking-[0.2em] font-bold rounded-full transition-all duration-300 ${ctaCls}`}
+            href={onHome ? "#get-app" : PLAY_STORE_URL}
+            target={onHome ? undefined : "_blank"}
+            rel={onHome ? undefined : "noopener noreferrer"}
+            onClick={() => trackButtonClick(onHome ? "view_download_options" : "download_android", "navbar")}
+            className={onHome ? "premium-home__button premium-home__nav-cta" : `px-4 md:px-5 py-2 md:py-2.5 text-[10px] md:text-[11px] uppercase tracking-[0.2em] font-bold rounded-full transition-all duration-300 ${ctaCls}`}
           >
             Get the app
           </a>
