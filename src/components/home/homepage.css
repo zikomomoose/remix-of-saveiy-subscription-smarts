@@ -693,6 +693,9 @@
   background-color: #eeeade;
   border-bottom-color: #26433437;
 }
+.premium-home__nav a:not(.premium-home__nav-cta) {
+  transition-property: opacity;
+}
 .premium-home__nav[data-tone="light"] .premium-home__tagline {
   color: #215c47;
 }
