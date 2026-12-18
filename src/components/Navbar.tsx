@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
@@ -25,16 +25,50 @@ const menuItems = [
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [overLightSection, setOverLightSection] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
   const location = useLocation();
   const onHome = location.pathname === "/";
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (!onHome) return;
+    const comparison = document.querySelector<HTMLElement>(".premium-compare");
+    const main = comparison?.closest("main");
+    if (!comparison) return;
+
+    // Preload both logo variants before the first surface changes.
+    const darkLogo = new Image();
+    darkLogo.src = logoDark;
+
+    let frame: number | undefined;
+    const update = () => {
+      frame = undefined;
+      const header = navRef.current?.getBoundingClientRect();
+      if (!header) return;
+      const center = header.top + header.height / 2;
+      const bounds = comparison.getBoundingClientRect();
+      setOverLightSection(bounds.top <= center && bounds.bottom > center);
+    };
+    const scheduleUpdate = () => {
+      if (frame === undefined) frame = window.requestAnimationFrame(update);
+    };
+
+    scheduleUpdate();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    // The renewal dial adds scroll space after hydration, shifting the section below it.
+    const observer = typeof ResizeObserver !== "undefined"
+      ? new ResizeObserver(scheduleUpdate)
+      : undefined;
+    if (main) observer?.observe(main);
+
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      if (frame !== undefined) window.cancelAnimationFrame(frame);
+      observer?.disconnect();
+    };
+  }, [onHome]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -43,19 +77,21 @@ const Navbar = () => {
 
   useEffect(() => { setOpen(false); }, [location.pathname]);
 
-  const dark = onHome;
-  const base = dark
-    ? scrolled
-      ? "bg-ink/85 backdrop-blur-xl border-b border-white/10"
-      : "bg-transparent border-b border-transparent"
-    : "bg-background/90 backdrop-blur-xl border-b border-border";
+  const dark = onHome && !overLightSection;
+  const base = onHome
+    ? "premium-home__nav"
+    : "bg-background/90 backdrop-blur-xl border-b border-border transition-colors duration-300";
 
-  const fg = dark ? "text-white" : "text-foreground";
+  const fg = onHome ? "text-current" : "text-foreground";
   const ctaCls = "bg-primary text-primary-foreground hover:bg-primary/90 hover:-translate-y-0.5";
 
   return (
     <>
-      <nav className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-300 ${onHome ? "premium-home__nav" : ""} ${base}`}>
+      <nav
+        ref={navRef}
+        data-tone={onHome ? (dark ? "dark" : "light") : undefined}
+        className={`fixed top-0 left-0 right-0 z-40 ${base}`}
+      >
         <div className="max-w-7xl mx-auto px-5 md:px-10 flex items-center justify-between h-16 md:h-20">
           <button
             onClick={() => setOpen(true)}
