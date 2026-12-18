@@ -683,6 +683,22 @@
 
 .renewal-story__scene[data-scene]:not([data-scene="0"]),
 .renewal-story__action-label[data-scene]:not([data-scene="0"]) { --scene-opacity: 0; }
+.premium-home__nav {
+  color: #f2ede1;
+  background-color: #0b1711;
+  border-bottom: 1px solid #c6decb31;
+}
+.premium-home__nav[data-tone="light"] {
+  color: #122b20;
+  background-color: #eeeade;
+  border-bottom-color: #26433437;
+}
+.premium-home__nav a:not(.premium-home__nav-cta) {
+  transition-property: opacity;
+}
+.premium-home__nav[data-tone="light"] .premium-home__tagline {
+  color: #215c47;
+}
 .premium-home__nav > div {
   max-width: 87rem;
   padding-inline: var(--premium-gutter);
