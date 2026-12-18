@@ -57,9 +57,14 @@ function attachFeatureOrbit(orbit: HTMLDivElement) {
     if (!frame) frame = requestAnimationFrame(update);
   }
 
+  function applyMotionPreference() {
+    if (frame) cancelAnimationFrame(frame);
+    update();
+  }
+
   window.addEventListener("scroll", scheduleUpdate, { passive: true });
   window.addEventListener("resize", scheduleUpdate);
-  preference.addEventListener("change", scheduleUpdate);
+  preference.addEventListener("change", applyMotionPreference);
   update();
 
   const entering = Array.from(orbit.closest(".premium-home")?.querySelectorAll<HTMLElement>(".premium-home__section h2, .premium-features__list, .premium-compare__table") ?? []);
@@ -83,7 +88,7 @@ function attachFeatureOrbit(orbit: HTMLDivElement) {
     if (frame) cancelAnimationFrame(frame);
     window.removeEventListener("scroll", scheduleUpdate);
     window.removeEventListener("resize", scheduleUpdate);
-    preference.removeEventListener("change", scheduleUpdate);
+    preference.removeEventListener("change", applyMotionPreference);
     observer?.disconnect();
     entering.forEach((element) => { delete element.dataset.sectionEnter; });
   };
