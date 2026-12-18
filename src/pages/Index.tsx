@@ -1,11 +1,9 @@
 import Seo from "@/components/Seo";
 import Navbar from "@/components/Navbar";
-import HeroSection from "@/components/HeroSection";
-import LandingFeatures from "@/components/LandingFeatures";
-import LandingComparison from "@/components/LandingComparison";
-import LandingFAQ, { landingFaqs } from "@/components/LandingFAQ";
-import MidCTA from "@/components/MidCTA";
-import GetTheApp from "@/components/GetTheApp";
+import RenewalStory from "@/components/home/RenewalStory";
+import PremiumHomeSections from "@/components/home/PremiumHomeSections";
+import "@/components/home/homepage.css";
+import { landingFaqs } from "@/components/LandingFAQ";
 import Footer from "@/components/Footer";
 import { PLAY_STORE_URL } from "@/lib/app-links";
 
@@ -61,7 +59,7 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen bg-ink">
+    <div className="premium-home min-h-screen">
       <Seo
         title="Saveiy – Track Subscriptions & UPI AutoPay in India"
         description="Track subscriptions, recurring payments, UPI AutoPay mandates and bill renewals with Saveiy, India's subscription manager app. Free on Google Play."
@@ -70,13 +68,9 @@ const Index = () => {
         jsonLd={[organization, softwareApp, faqPage]}
       />
       <Navbar />
-      <main>
-        <HeroSection />
-        <LandingFeatures />
-        <LandingComparison />
-        <MidCTA />
-        <LandingFAQ />
-        <GetTheApp />
+      <main className="premium-home__main">
+        <RenewalStory />
+        <PremiumHomeSections />
       </main>
       <Footer />
     </div>
