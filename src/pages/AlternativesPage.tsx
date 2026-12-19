@@ -1,4 +1,5 @@
 import { Link, useParams, Navigate } from "react-router-dom";
+import { getCancelGuide } from "@/data/cancelGuides";
 import Seo from "@/components/Seo";
 import Breadcrumbs, { breadcrumbSchema } from "@/components/Breadcrumbs";
 import { Check, X, TrendingDown, IndianRupee } from "lucide-react";
@@ -155,6 +156,7 @@ const AlternativesPage = () => {
   const title = `Best Alternatives to ${entry.service} in India (${YEAR})`;
   const description = `Cheaper ${entry.service} alternatives for Indian users. Compare pricing, pros & cons, and yearly savings — plus how Saveiy tracks renewals automatically.`;
   const canonical = `https://saveiy.com/alternatives/${slug}`;
+  const cancellationGuide = getCancelGuide(slug === "adobe-photoshop" ? "adobe" : slug);
 
   const breadcrumbs = [
     { label: "Home", path: "/" },
@@ -182,7 +184,7 @@ const AlternativesPage = () => {
           about: entry.service,
           inLanguage: "en-IN",
           datePublished: `${YEAR}-01-01`,
-          dateModified: new Date().toISOString().split("T")[0],
+          dateModified: "2026-12-19",
           author: { "@type": "Organization", name: "Saveiy" },
           publisher: {
             "@type": "Organization",
@@ -339,6 +341,14 @@ const AlternativesPage = () => {
         </section>
 
         <AppBanner variant="dark" />
+
+        {cancellationGuide && (
+          <section className="mt-10 border border-border p-5">
+            <h2 className="font-display text-xl font-bold">Ready to switch?</h2>
+            <p className="mt-2 text-sm text-muted-foreground">Review the cancellation options for your current subscription before its next renewal.</p>
+            <Link to={`/cancel/${cancellationGuide.slug}`} className="mt-3 inline-block text-primary font-semibold hover:underline">How to cancel {cancellationGuide.name}</Link>
+          </section>
+        )}
 
         <div className="mt-12 flex flex-wrap gap-4 text-xs uppercase tracking-widest font-bold">
           <Link to="/alternatives/adobe-photoshop" className="hover:text-primary">

@@ -817,3 +817,36 @@ export const findCancelGuideForApp = (appName?: string | null) => {
   return allServiceGuides.find((g) => g.aliases.some((a) => norm(a) === n))
     ?? allPaymentGuides.find((g) => g.aliases.some((a) => norm(a) === n));
 };
+
+
+// Editorial publication and update dates for this public cancellation library.
+export const CANCEL_GUIDES_PUBLISHED = "2026-12-09";
+export const CANCEL_GUIDES_UPDATED = "2026-12-19";
+
+export function cancelGuideCheckedDate(guide: CancelGuide) {
+  return new Date(`${guide.lastChecked} 00:00:00 UTC`).toISOString().slice(0, 10);
+}
+
+export function cancelGuideModifiedDate(guide: CancelGuide) {
+  const checked = cancelGuideCheckedDate(guide);
+  return checked > CANCEL_GUIDES_UPDATED ? checked : CANCEL_GUIDES_UPDATED;
+}
+
+const relatedCategory: Record<string, string> = {
+  "Shopping & Streaming": "Streaming",
+  "Storage & AI": "Cloud storage",
+  "Audiobooks": "Books & Audiobooks",
+};
+
+function relatedTopic(guide: CancelGuide) {
+  return guide.kind === "payment" ? "payment" : relatedCategory[guide.category] ?? guide.category;
+}
+
+export function getRelatedCancelGuides(guide: CancelGuide) {
+  const peers = cancelGuides.filter((entry) => relatedTopic(entry) === relatedTopic(guide));
+  const current = peers.findIndex((entry) => entry.slug === guide.slug);
+  const neighbors = [-1, 1, -2, 2].map((offset) => peers[(current + offset + peers.length) % peers.length]);
+  return [...new Set(neighbors)].filter((entry) => entry.slug !== guide.slug);
+}
+
+export const getBlogCancelGuide = (slug: string) => cancelGuides.find((guide) => guide.blogSlug === slug);

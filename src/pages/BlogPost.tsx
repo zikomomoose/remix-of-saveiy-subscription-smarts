@@ -7,12 +7,13 @@ import { useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { posts } from "@/data/posts";
+import { getBlogCancelGuide } from "@/data/cancelGuides";
 import { blogSlugRedirects } from "@/data/blogRedirects";
 import { trackBlogRead, trackButtonClick } from "@/lib/analytics";
 import NotFound from "./NotFound";
 const formatDateForSchema = (dateStr: string) => {
   try {
-    return new Date(dateStr).toISOString().split("T")[0];
+    return new Date(`${dateStr} 00:00:00 UTC`).toISOString().split("T")[0];
   } catch (e) {
     return dateStr;
   }
@@ -43,6 +44,7 @@ const author = {
 
 const Article = ({ post }: { post: (typeof posts)[number] }) => {
   const url = `https://saveiy.com/blog/${post.slug}`;
+  const cancelGuide = getBlogCancelGuide(post.slug);
   const breadcrumbs = [
     { label: "Home", path: "/" },
     { label: "Blog", path: "/blog" },
@@ -65,9 +67,9 @@ const Article = ({ post }: { post: (typeof posts)[number] }) => {
     <div className="min-h-screen bg-background">
       <Seo
         title={
-          post.title.includes("Saveiy") || post.title.length + 9 > 60
+          post.seoTitle ?? (post.title.includes("Saveiy") || post.title.length + 9 > 60
             ? post.title
-            : `${post.title} | Saveiy`
+            : `${post.title} | Saveiy`)
         }
         description={post.excerpt}
         canonical={url}
@@ -136,6 +138,14 @@ const Article = ({ post }: { post: (typeof posts)[number] }) => {
                     </li>
                   ))}
                 </ul>
+              </section>
+            )}
+
+            {cancelGuide && (
+              <section className="mt-10 border border-border rounded-xl p-5">
+                <h2 className="font-display text-xl font-semibold">Cancellation steps for {cancelGuide.name}</h2>
+                <p className="mt-2 text-sm text-muted-foreground">Find instructions for each billing method together with the provider’s official help page.</p>
+                <Link to={`/cancel/${cancelGuide.slug}`} className="mt-3 inline-block text-primary hover:underline">Read the {cancelGuide.name} cancellation guide</Link>
               </section>
             )}
 

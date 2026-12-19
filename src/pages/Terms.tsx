@@ -11,7 +11,7 @@ const Terms = () => (
   <div className="min-h-screen bg-background">
     <Seo
       title="Terms of Service | Saveiy"
-      description="The terms governing your use of Saveiy's subscription intelligence platform."
+      description="Read the terms governing your use of Saveiy, including account responsibilities, subscription tracking services, limitations and how to contact us."
       canonical="https://saveiy.com/terms"
       jsonLd={breadcrumbSchema(breadcrumbs)}
     />
@@ -162,7 +162,7 @@ const Terms = () => (
           <h2>15. Contact Information</h2>
           <p>Corewave Innovations Pvt. Ltd.<br />
           Email: <a href="mailto:support@saveiy.com" className="text-primary hover:underline">support@saveiy.com</a><br />
-          Website: <a href="https://www.saveiy.com" className="text-primary hover:underline">https://www.saveiy.com</a></p>
+          Website: <a href="https://saveiy.com/" className="text-primary hover:underline">https://saveiy.com/</a></p>
         </div>
       </div>
     </main>
