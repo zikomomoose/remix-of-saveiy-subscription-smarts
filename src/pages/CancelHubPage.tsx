@@ -1,12 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import Seo from "@/components/Seo";
+import Seo, { SITEWIDE_OG_IMAGE } from "@/components/Seo";
 import { breadcrumbSchema } from "@/components/Breadcrumbs";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import DownloadCTA from "@/components/DownloadCTA";
 import { Search } from "lucide-react";
-import { findCancelGuideForApp, paymentCancelGuides, serviceCancelGuides } from "@/data/cancelGuides";
+import { CANCEL_GUIDES_PUBLISHED, CANCEL_GUIDES_UPDATED, findCancelGuideForApp, paymentCancelGuides, serviceCancelGuides } from "@/data/cancelGuides";
+
+const title = "Cancel Subscriptions and AutoPay in India | Saveiy";
+const description = "Learn to cancel subscriptions, UPI AutoPay mandates, card auto-debits and recurring bills in India with practical, service-specific guides.";
 
 const GENERAL_STEPS = [
   "Find out how you pay. Look at the charge on your bank or card statement, or check Google Play subscriptions, your Apple subscriptions, and the AutoPay list in your UPI app.",
@@ -51,11 +54,27 @@ const CancelHubPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <Seo
-        title="How to Cancel Subscriptions & Recurring Payments in India | Saveiy"
-        description="Step-by-step guides to cancel subscriptions, UPI AutoPay mandates, card auto-debits, insurance renewals and more, checked against each provider's official help pages."
+        title={title}
+        description={description}
         canonical="https://saveiy.com/cancel"
         noindex={!!appName}
-        jsonLd={breadcrumbSchema([{ label: "Home", path: "/" }, { label: "Cancel guides", path: "/cancel" }])}
+        jsonLd={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: "How to cancel a subscription or recurring payment",
+            description,
+            image: [SITEWIDE_OG_IMAGE],
+            author: { "@type": "Organization", name: "Saveiy", url: "https://saveiy.com/about" },
+            publisher: { "@type": "Organization", name: "Saveiy", url: "https://saveiy.com/" },
+            inLanguage: "en-IN",
+            datePublished: CANCEL_GUIDES_PUBLISHED,
+            dateModified: CANCEL_GUIDES_UPDATED,
+            mainEntityOfPage: { "@type": "WebPage", "@id": "https://saveiy.com/cancel" },
+            url: "https://saveiy.com/cancel",
+          },
+          breadcrumbSchema([{ label: "Home", path: "/" }, { label: "Cancel guides", path: "/cancel" }]),
+        ]}
       />
       <Navbar />
 
@@ -79,6 +98,8 @@ const CancelHubPage = () => {
             Pick your service below, or follow the general steps. Each guide is checked against the provider's official help page.
           </p>
         )}
+
+        <p className="mt-3 text-xs text-muted-foreground">Guide library updated <time dateTime={CANCEL_GUIDES_UPDATED}>{new Date(CANCEL_GUIDES_UPDATED + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>.</p>
 
         <section className="mt-8">
           <h2 className="font-display text-2xl md:text-3xl font-bold tracking-tighter">Cancel anything in 5 steps</h2>

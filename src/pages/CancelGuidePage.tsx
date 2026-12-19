@@ -1,11 +1,12 @@
 import { Link, useParams } from "react-router-dom";
-import Seo from "@/components/Seo";
+import Seo, { SITEWIDE_OG_IMAGE } from "@/components/Seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import DownloadCTA from "@/components/DownloadCTA";
 import NotFound from "./NotFound";
 import { ExternalLink, AlertTriangle, CreditCard } from "lucide-react";
-import { getCancelGuide, paymentCancelGuides } from "@/data/cancelGuides";
+import { CANCEL_GUIDES_PUBLISHED, cancelGuideCheckedDate, cancelGuideModifiedDate, getCancelGuide, getRelatedCancelGuides, paymentCancelGuides } from "@/data/cancelGuides";
+import { cancelGuideSeo } from "@/data/cancelGuideSeo";
 
 const OTHER_WAYS = ["google-play", "app-store", "upi-autopay", "card-autopay"];
 
@@ -18,15 +19,36 @@ const CancelGuidePage = () => {
   const title = isService ? `How to Cancel ${guide.name} in India` : `How to Cancel ${guide.name}`;
   const canonical = `https://saveiy.com/cancel/${guide.slug}`;
   const otherWays = paymentCancelGuides.filter((g) => OTHER_WAYS.includes(g.slug) && g.slug !== guide.slug);
+  const relatedGuides = getRelatedCancelGuides(guide).filter((entry) => !otherWays.some((other) => other.slug === entry.slug) || !isService);
+  const meta = cancelGuideSeo(guide);
+  const checkedDate = cancelGuideCheckedDate(guide);
+  const modifiedDate = cancelGuideModifiedDate(guide);
+  const modifiedLabel = new Date(modifiedDate + "T00:00:00Z").toLocaleDateString("en-GB", {
+    day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+  });
 
   return (
     <div className="min-h-screen bg-background">
       <Seo
-        title={`${title} (Step-by-Step) | Saveiy`}
-        description={guide.summary}
+        title={meta.title}
+        description={meta.description}
         canonical={canonical}
         type="article"
         jsonLd={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: title,
+            description: meta.description,
+            image: [SITEWIDE_OG_IMAGE],
+            inLanguage: "en-IN",
+            datePublished: CANCEL_GUIDES_PUBLISHED,
+            dateModified: modifiedDate,
+            author: { "@type": "Organization", name: "Saveiy", url: "https://saveiy.com/about" },
+            publisher: { "@type": "Organization", name: "Saveiy", legalName: "Corewave Innovations Pvt. Ltd.", url: "https://saveiy.com/" },
+            mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
+            url: canonical,
+          },
           {
             "@context": "https://schema.org",
             "@type": "HowTo",
@@ -56,7 +78,8 @@ const CancelGuidePage = () => {
         <h1 className="font-display text-4xl md:text-5xl font-bold tracking-tighter leading-[0.95]">{title}</h1>
         <p className="mt-6 text-base md:text-lg text-muted-foreground leading-relaxed">{guide.summary}</p>
         <p className="mt-3 text-xs font-mono text-muted-foreground">
-          Last checked {guide.lastChecked}
+          Updated <time dateTime={modifiedDate}>{modifiedLabel}</time>
+          {" · Last checked "}<time dateTime={checkedDate}>{guide.lastChecked}</time>
           {guide.source && (
             <>
               {" · Source: "}
@@ -116,6 +139,21 @@ const CancelGuidePage = () => {
                 </Link>
               ))}
             </div>
+          </section>
+        )}
+
+        {relatedGuides.length > 0 && (
+          <section className="mt-10" aria-labelledby="related-cancellation-guides">
+            <h2 id="related-cancellation-guides" className="font-display text-xl md:text-2xl font-bold tracking-tight">Related cancellation guides</h2>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              {relatedGuides.map((entry) => (
+                <li key={entry.slug}>
+                  <Link to={`/cancel/${entry.slug}`} className="block h-full border border-border p-4 text-sm font-semibold hover:bg-secondary hover:text-primary">
+                    How to cancel {entry.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
         )}
 

@@ -1,6 +1,6 @@
 import { posts } from "./posts";
 import { alternativeSlugs } from "../pages/AlternativesPage";
-import { cancelGuideSlugs } from "./cancelGuides";
+import { cancelGuides, cancelGuideModifiedDate } from "./cancelGuides";
 
 export type PublicRoute = {
   path: string;
@@ -13,11 +13,11 @@ const staticRoutes: PublicRoute[] = [
   { path: "/product", lastmod: "2026-09-27", indexable: true },
   { path: "/how-it-works", lastmod: "2026-09-27", indexable: true },
   { path: "/about", lastmod: "2026-09-27", indexable: true },
-  { path: "/privacy", lastmod: "2026-03-15", indexable: true },
-  { path: "/terms", lastmod: "2026-03-15", indexable: true },
-  { path: "/blog", lastmod: "2026-09-27", indexable: true },
-  { path: "/cancel", lastmod: "2026-12-09", indexable: true },
-  { path: "/delete", lastmod: "2026-09-27", indexable: true },
+  { path: "/privacy", lastmod: "2026-12-19", indexable: true },
+  { path: "/terms", lastmod: "2026-12-19", indexable: true },
+  { path: "/blog", lastmod: "2026-12-19", indexable: true },
+  { path: "/cancel", lastmod: "2026-12-19", indexable: true },
+  { path: "/delete", lastmod: "2026-12-19", indexable: true },
   { path: "/alternatives", lastmod: "2026-12-17", indexable: true },
 ];
 
@@ -32,12 +32,12 @@ export const publicRoutes: PublicRoute[] = [
   })),
   ...alternativeSlugs.map((slug) => ({
     path: `/alternatives/${slug}`,
-    lastmod: "2026-09-27",
+    lastmod: "2026-12-19",
     indexable: true,
   })),
-  ...cancelGuideSlugs.map((slug) => ({
-    path: `/cancel/${slug}`,
-    lastmod: "2026-12-09",
+  ...cancelGuides.map((guide) => ({
+    path: `/cancel/${guide.slug}`,
+    lastmod: cancelGuideModifiedDate(guide),
     indexable: true,
   })),
 ];

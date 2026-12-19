@@ -154,7 +154,7 @@ const Privacy = () => (
           <h2>11. Contact Information</h2>
           <p>Corewave Innovations Pvt. Ltd.<br />
           Email: <a href="mailto:support@saveiy.com" className="text-primary hover:underline">support@saveiy.com</a><br />
-          Website: <a href="https://www.saveiy.com" className="text-primary hover:underline">https://www.saveiy.com</a></p>
+          Website: <a href="https://saveiy.com/" className="text-primary hover:underline">https://saveiy.com/</a></p>
         </div>
       </div>
     </main>

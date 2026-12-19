@@ -11,7 +11,7 @@ const DeleteAccount = () => (
   <div className="min-h-screen bg-background">
     <Seo
       title="Delete Account | Saveiy"
-      description="Request deletion of your Saveiy account and associated personal data. DPDP Act 2023 compliant."
+      description="Learn how to request deletion of your Saveiy account and associated personal data, how requests are handled and how to contact Saveiy support."
       canonical="https://saveiy.com/delete"
       jsonLd={breadcrumbSchema(breadcrumbs)}
 
