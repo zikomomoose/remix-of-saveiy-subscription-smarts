@@ -19,18 +19,18 @@ const formatDateForSchema = (dateStr: string) => {
   }
 };
 
-// Minimal inline formatting for post bodies: [label](/internal-path) becomes a router link.
-// Only site-relative paths are linked; anything else is left as plain text.
+// Supported inline links are same-site paths and HTTPS references to official sources.
 const renderInline = (text: string) => {
-  const parts = text.split(/(\[[^\]]+\]\(\/[^)\s]*\))/g);
+  const linkClassName = "text-primary underline underline-offset-4 hover:text-primary/80";
+  const parts = text.split(/(\[[^\]]+\]\((?:\/(?!\/)|https:\/\/)[^)\s]*\))/g);
   return parts.map((part, i) => {
-    const match = part.match(/^\[([^\]]+)\]\((\/[^)\s]*)\)$/);
+    const match = part.match(/^\[([^\]]+)\]\(((?:\/(?!\/)|https:\/\/)[^)\s]*)\)$/);
     if (!match) return part;
-    return (
-      <Link key={i} to={match[2]} className="text-primary underline underline-offset-4 hover:text-primary/80">
-        {match[1]}
-      </Link>
-    );
+    const [, label, destination] = match;
+    if (destination.startsWith("https://")) {
+      return <a key={i} href={destination} target="_blank" rel="noopener noreferrer" className={linkClassName}>{label}</a>;
+    }
+    return <Link key={i} to={destination} className={linkClassName}>{label}</Link>;
   });
 };
 
