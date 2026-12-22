@@ -1,6 +1,7 @@
 import Breadcrumbs, { breadcrumbSchema } from "@/components/Breadcrumbs";
 import Seo from "@/components/Seo";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { Bell, Search, LineChart, Wallet, ShieldCheck, Zap } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -9,19 +10,61 @@ import DownloadCTA from "@/components/DownloadCTA";
 const breadcrumbs = [{ label: "Home", path: "/" }, { label: "Product", path: "/product" }];
 
 const features = [
-  { icon: Search, eyebrow: "01 / detection", title: "Every recurring charge, surfaced.", body: "Saveiy scans UPI mandates, card statements and bank feeds to flag every subscription — even the ones you forgot existed." },
-  { icon: Bell, eyebrow: "02 / alerts", title: "Predict every renewal.", body: "Know what's renewing 7 days, 24 hours, and 1 hour before. Cancel before the charge clears." },
-  { icon: Wallet, eyebrow: "03 / savings", title: "₹12k saved per year.", body: "Average user kills three forgotten subscriptions in their first week with Saveiy." },
-  { icon: Zap, eyebrow: "04 / alternatives", title: "Cheaper Indian alternatives.", body: "Budget-friendly substitutes for Netflix, Adobe, Spotify and more — surfaced when you need them." },
-  { icon: ShieldCheck, eyebrow: "05 / trust", title: "Read-only. Bank-grade. DPDP-ready.", body: "AES-256 encryption, zero card storage, fully compliant with India's DPDP Act 2023." },
-  { icon: LineChart, eyebrow: "06 / insights", title: "Your spend score, weekly.", body: "A simple score that tells you if your subscriptions are pulling their weight." },
+  {
+    icon: Search,
+    eyebrow: "01 / detection",
+    title: "Find your recurring payments.",
+    body: "Detect subscriptions and recurring charges from payment-related SMS and emails, including UPI AutoPay and card renewals.",
+    guide: "/blog/how-to-track-all-your-subscriptions-in-one-place",
+    linkLabel: "How to track subscriptions in one place",
+  },
+  {
+    icon: Bell,
+    eyebrow: "02 / alerts",
+    title: "Know when renewals are due.",
+    body: "See upcoming subscription renewals and free trial end dates. Get reminders before the next charge.",
+    guide: "/blog/free-trial-countdown-reminder",
+    linkLabel: "Guide to free trial reminders",
+  },
+  {
+    icon: LineChart,
+    eyebrow: "03 / spending",
+    title: "See what adds up.",
+    body: "View your monthly recurring spending by category so you know what your subscriptions and bills cost.",
+    guide: "/blog/monthly-bill-tracking-calendar",
+    linkLabel: "Guide to monthly bill calendars",
+  },
+  {
+    icon: Zap,
+    eyebrow: "04 / alternatives",
+    title: "Find lower-cost alternatives.",
+    body: "Explore alternative services and plans that may cost less, including options for India.",
+    guide: "/alternatives",
+    linkLabel: "Explore subscription alternatives",
+  },
+  {
+    icon: ShieldCheck,
+    eyebrow: "05 / trust",
+    title: "Track without bank credentials.",
+    body: "Saveiy never asks for your UPI PIN, net-banking password or card number and cannot move money.",
+    guide: "/blog/track-subscriptions-without-linking-bank-account",
+    linkLabel: "How tracking works without bank credentials",
+  },
+  {
+    icon: Wallet,
+    eyebrow: "06 / UPI AutoPay",
+    title: "Keep track of UPI AutoPay.",
+    body: "See recurring UPI payments detected from billing messages and review the merchant or payment app when you want to manage a mandate.",
+    guide: "/blog/find-active-upi-autopay-mandates",
+    linkLabel: "How to find active UPI AutoPay mandates",
+  },
 ];
 
 const Product = () => (
   <div className="min-h-screen bg-background">
     <Seo
-      title="Product — Saveiy Subscription Manager for India"
-      description="Explore Saveiy's product: detect every recurring charge, predict renewals, switch to cheaper Indian alternatives. Built for UPI, cards and bank feeds."
+      title="Subscription Tracker App in India | Saveiy"
+      description="Track subscriptions, UPI AutoPay payments and recurring bills from SMS and email. See renewal dates and get alerts with Saveiy, free on Android in India."
       canonical="https://saveiy.com/product"
       jsonLd={breadcrumbSchema(breadcrumbs)}
     />
@@ -31,10 +74,10 @@ const Product = () => (
         <Breadcrumbs items={breadcrumbs} />
         <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-primary mb-5">+ the product</p>
         <h1 className="font-display text-5xl md:text-7xl lg:text-8xl tracking-tight leading-[0.95] max-w-4xl">
-          One tracker for every rupee that leaves on <span className="text-primary">auto-pay.</span>
+          A subscription tracker app <span className="text-primary">built for India.</span>
         </h1>
         <p className="mt-8 text-base md:text-lg text-muted-foreground max-w-2xl leading-relaxed">
-          From UPI mandates to forgotten free trials, Saveiy gives you a single calm view of your recurring spending — and the controls to fix it.
+          Saveiy is a subscription tracker app in India that detects recurring payments from payment-related SMS and emails. See UPI AutoPay payments, app subscriptions, upcoming renewal dates and recurring bills in one place.
         </p>
       </section>
 
@@ -56,6 +99,9 @@ const Product = () => (
               </div>
               <h3 className="mt-6 font-display text-2xl md:text-3xl tracking-tight leading-tight">{f.title}</h3>
               <p className="mt-3 text-sm md:text-base text-muted-foreground leading-relaxed">{f.body}</p>
+                <Link to={f.guide} className="mt-4 inline-block text-sm font-semibold text-primary underline underline-offset-4 hover:text-primary/80">
+                  {f.linkLabel}
+                </Link>
             </motion.div>
           ))}
         </div>
