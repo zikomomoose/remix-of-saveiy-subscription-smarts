@@ -23,7 +23,7 @@ const Privacy = () => (
       <Breadcrumbs items={breadcrumbs} />
       <div>
         <h1 className="font-display text-3xl md:text-4xl font-bold tracking-tight mb-2">Privacy Policy</h1>
-        <p className="text-sm text-muted-foreground mb-8">Last Updated: 5 December, 2026</p>
+        <p className="text-sm text-muted-foreground mb-8">Last Updated: 23 December, 2026</p>
 
         <div className="prose prose-sm text-muted-foreground space-y-6 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-foreground [&_h2]:mt-8 [&_h2]:mb-3 [&_h3]:text-base [&_h3]:font-medium [&_h3]:text-foreground [&_h3]:mt-4 [&_h3]:mb-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1">
 
@@ -88,6 +88,16 @@ const Privacy = () => (
           </ul>
           <p>This information helps us improve performance and security.</p>
 
+          <h3>F. App Analytics and Ad Measurement</h3>
+          <p>We use analytics tools to understand how people use Saveiy and whether our own ads bring people to the app:</p>
+          <ul>
+            <li><strong>Google Analytics</strong> (Firebase in the app, Google tag on our website) and <strong>Google Ads</strong>, to count installs, visits and a few actions, such as signing up, adding a subscription by hand, opening an offer or requesting a withdrawal</li>
+            <li><strong>PostHog</strong>, to see which features are used and to find problems, including recordings of app screens in which typed text and images are hidden. PostHog may receive the name of a subscription you view or change, but not your name, contact details or payment details</li>
+          </ul>
+          <p>The app sends Google an app identifier, your device's advertising ID, device and app information, your approximate location based on IP address, and the names of these actions. We do not send Google Analytics or Google Ads your name, phone number, email address, payment details or the subscriptions you track.</p>
+          <p>Data from your Gmail, SMS or Account Aggregator is never used for advertising or ad measurement, and is never sent to Google Analytics or Google Ads. We have turned off ad personalisation in the app.</p>
+          <p>You can delete or reset your advertising ID at any time in your Android settings, under Google or Privacy, then Ads. You can read <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">how Google uses data from apps and sites that use its services</a>.</p>
+
           <h2>3. Purpose of Data Processing</h2>
           <p>We process personal data only for the following purposes:</p>
           <ul>
@@ -96,6 +106,7 @@ const Privacy = () => (
             <li>Identifying duplicate or unused subscriptions</li>
             <li>Providing optimization insights</li>
             <li>Improving detection accuracy</li>
+            <li>Understanding how the app is used and measuring the results of our own ads (see section 2F)</li>
             <li>Ensuring security and preventing fraud</li>
             <li>Complying with legal and regulatory obligations</li>
           </ul>
@@ -115,6 +126,7 @@ const Privacy = () => (
           <ul>
             <li>With infrastructure and hosting providers under confidentiality agreements</li>
             <li>With our SMS analysis partner, Finpass, if you allow SMS access, only to identify billing and subscription messages (see section 2C)</li>
+            <li>With our analytics and ad measurement providers, Google and PostHog, as described in section 2F</li>
             <li>With regulated financial partners where user consent is explicitly provided</li>
             <li>When required by law or legal process</li>
           </ul>
