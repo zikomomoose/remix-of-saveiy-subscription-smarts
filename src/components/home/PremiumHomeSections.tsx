@@ -1,4 +1,5 @@
 import { CalendarClock, Check, ChevronDown, Layers, LineChart } from "lucide-react";
+import { Link } from "react-router-dom";
 import DownloadCTA from "@/components/DownloadCTA";
 import { landingFaqs } from "@/components/LandingFAQ";
 import FeatureOrbit from "./FeatureOrbit";
@@ -41,7 +42,7 @@ export default function PremiumHomeSections() {
             </h2>
             <div className="premium-features__media">
               <FeatureOrbit />
-              <p>Subscriptions, UPI AutoPay and recurring bills in one place, from the first payment to the next renewal.</p>
+              <p>Saveiy is a <Link to="/product" className="underline underline-offset-4">subscription tracker app for India</Link>. See subscriptions, UPI AutoPay and recurring bills in one place.</p>
             </div>
           </div>
           <ul className="premium-features__list">
